@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клеопатра VII — намтар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дунд сургуулийн сурагчид зориулсан, тод, ойлгомжтой музейн тайлбар
+   IDEA: музейд тавьсан эртний алтан зоос ба түүний тайлбар хуудас
+   PICTURE: Клеопатрагийн дүрстэй алтан зоосны чимэглэл, схем газрын зураг
+   COLOUR and TYPE: номин хөх (лазурит) + алт; Forum гарчиг, Inter бичвэр
+   LAYOUT: хөх баннер → товч мэдээлэл → намтар → он цаг → газрын зураг → баримт → асуулт */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#17203a,#eef1fa);--mut:light-dark(#4b5675,#aeb7d3);
+--lap:light-dark(#173a8c,#0f2463);--lapi:#ffffff;--gold:#d4a62a;--gold2:light-dark(#a87d10,#e8c25a);
+--card:light-dark(#f3f5fb,#121d42);--line:light-dark(#d9deec,#24315e);--ok:light-dark(#11734b,#5fd39c);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(30px,4vw,42px);color:var(--gold2)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+.hero{background:var(--lap);color:var(--lapi)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .sub{font-size:19px;color:#dfe6ff}
+.hero .who{display:inline-block;margin-top:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:12px;font-size:14px;color:#fff}
+.coin{width:100%;max-width:400px;aspect-ratio:1;justify-self:center}
+.coin svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@media(prefers-reduced-motion:no-preference){.coin svg{animation:tilt 7s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(-4deg) translateY(-6px)}}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--card);padding:14px 16px}.facts b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--gold);outline:none}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.bio{display:grid;gap:22px}
+.chap{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding-top:22px;border-top:1px solid var(--line)}
+.chap .yr{font-family:Forum,serif;font-size:26px;color:var(--gold2);white-space:nowrap}
+@media(max-width:600px){.gal img{height:440px}.chap{grid-template-columns:1fr;gap:4px}.hero .wrap{grid-template-columns:1fr}.coin{max-width:260px;order:-1}}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:88px;top:6px;bottom:6px;width:3px;background:var(--gold);border-radius:2px}
+.tl li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:44px;padding:9px 0;position:relative}
+.tl li:after{content:"";position:absolute;left:82px;top:16px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl b{text-align:right;font-family:Forum,serif;font-size:20px;white-space:nowrap}
+.fig{position:relative;background:var(--card);border-radius:16px;border:1px solid var(--line);padding:8px}
+.fig svg{width:100%;height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card p{margin:0}
+.dark{background:var(--lap);color:#fff}.dark h2{color:var(--gold)}
+.q{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:18px;margin-bottom:14px}
+.q p{font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.opts button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opts button.y{background:#11734b;border-color:#5fd39c}.opts button.n{background:#8c1d18;border-color:#ff8a80}
+.fb{margin:10px 0 0;font-size:15px;min-height:1.5em;color:#dfe6ff}
+#score{font-family:Forum,serif;font-size:24px;color:var(--gold)}
+#reset{font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--gold);color:#17203a;font-weight:700;cursor:pointer}
+.src{font-size:14px;color:var(--mut)}.src a{color:var(--gold2)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:22px}
+.vs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center}
+.myth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.myth details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0}
+.myth summary{list-style:none;cursor:pointer;padding:16px 18px;min-height:44px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.myth summary::-webkit-details-marker{display:none}
+.myth summary:after{content:"Хариу";flex:none;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--gold);color:#17203a}
+.myth details[open] summary:after{content:"Хаах"}
+.myth summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:14px}
+.myth .ans{padding:0 18px 16px;font-size:15px}
+.v{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;margin-bottom:6px;color:#fff}
+.v.t{background:#11734b}.v.f{background:#b3261e}.v.h{background:#a66a00}
+.vs .vsimg{width:100%;height:360px;display:block;margin:0 auto 8px}
+.vs .vsimg{object-fit:cover;object-position:center 15%;border-radius:10px}.vs .fit{object-fit:contain;object-position:center}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:6px 0 24px}
+.ev .card h3{font-size:21px;margin-bottom:6px}.ev .card p{font-size:15px}
+.vs figcaption b{display:block;font-family:Forum,serif;font-size:22px;font-weight:400}
+.vs figcaption{font-size:14px;color:var(--mut)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+.cmp thead th{font-family:Forum,serif;font-size:19px;font-weight:400;color:var(--gold2)}
+.cmp tbody th{font-weight:600;white-space:nowrap}
+@media(max-width:600px){.cmp thead{display:none}.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp th,.cmp td{display:block;border:0;padding:3px 0}.cmp td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--gold2)}}
+.trl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:22px;padding:18px 20px;border-radius:16px;background:#14110f;color:#fff;text-decoration:none;border:2px solid var(--gold)}
+.trl:hover,.trl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.trl .pl{width:64px;height:64px;border-radius:50%;background:#e62117;display:grid;place-items:center;flex:none}
+.trl .pl:after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.trl b{display:block;font-size:19px}.trl span{font-size:14px;color:#d9d2c8}
+.trl em{display:block;font-style:normal;color:var(--gold);font-size:14px;margin-top:4px}
+.ptl{position:relative;height:88px;margin:16px 8px 0}
+.ptl .seg{position:absolute;top:30px;height:6px;border-radius:3px}.ptl .a{background:#c9a24a}.ptl .b{background:#173a8c}
+.ptl .seg span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+.ptl i{position:absolute;top:25px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);border:3px solid var(--gold2)}
+.ptl b{position:absolute;top:48px;transform:translateX(-50%);font-size:12px;line-height:1.3;white-space:nowrap;text-align:center;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal img{display:block;width:100%;height:540px;object-fit:cover;object-position:center 20%}
+.gal figcaption{padding:14px 18px;font-size:15px}.gal figcaption b{display:block;font-family:Forum,serif;font-size:21px;font-weight:400;margin-bottom:4px}
+.note{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Клеопатра VII</h1>
+   <p class="sub">Эртний Египетийн хамгийн сүүлчийн фараон хатан. Ухаалаг, олон хэл мэддэг, Ромын хамгийн хүчирхэг хоёр эртэй холбоотон болж, улсаа 21 жил удирдсан.</p>
+   <span class="who">Бэлтгэсэн: А. Мишээл · 8-р анги · Octolearn London School</span>
+  </div>
+  <div class="coin" aria-label="Клеопатрагийн дүрстэй алтан зоосны чимэглэл">
+   <svg viewBox="0 0 320 320" role="img">
+    <defs>
+     <radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe7a1"/><stop offset=".55" stop-color="#d9ab35"/><stop offset="1" stop-color="#8d6511"/></radialGradient>
+     <linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d270"/><stop offset="1" stop-color="#a77a14"/></linearGradient>
+     <path id="ring" d="M160 160 m-118 0 a118 118 0 1 1 236 0 a118 118 0 1 1 -236 0"/>
+    </defs>
+    <circle cx="160" cy="160" r="152" fill="#7a560c"/>
+    <circle cx="160" cy="156" r="150" fill="url(#g)"/>
+    <circle cx="160" cy="156" r="132" fill="none" stroke="#9c7313" stroke-width="2" stroke-dasharray="2 5"/>
+    <text font-family="Georgia,serif" font-size="17" letter-spacing="3" fill="#6f4f0a"><textPath href="#ring" startOffset="3%">ΒΑΣΙΛΙΣΣΗΣ ΚΛΕΟΠΑΤΡΑΣ · ΦΙΛΟΠΑΤΟΡΟΣ ·</textPath></text>
+    <g transform="translate(6 2)">
+     <path d="M126 228 C122 205 118 196 120 186 L152 186 C152 200 156 214 166 228 Z" fill="url(#p)" stroke="#7a560c" stroke-width="2"/>
+     <path d="M172 92 C186 100 192 116 192 128 L204 146 C206 150 202 152 196 152 L198 160 C200 163 196 165 193 166 L195 172 C196 178 192 181 184 181 C180 188 176 192 166 192 L140 190 C128 186 118 170 116 150 C114 118 140 86 172 92 Z" fill="url(#p)" stroke="#7a560c" stroke-width="2.2"/>
+     <path d="M174 90 C150 78 112 88 100 118 C92 140 98 168 112 186 C118 194 130 196 136 190 C126 176 128 160 136 150 C144 138 150 120 172 108 Z" fill="#b98a1c" stroke="#7a560c" stroke-width="2.2"/>
+     <circle cx="104" cy="168" r="24" fill="#b98a1c" stroke="#7a560c" stroke-width="2.2"/>
+     <path d="M102 150 C96 160 98 178 108 186 M112 148 C106 160 108 176 116 184" fill="none" stroke="#7a560c" stroke-width="1.6"/>
+     <path d="M104 112 C122 98 150 92 176 100" fill="none" stroke="#fff1c2" stroke-width="5" stroke-linecap="round"/>
+     <path d="M110 132 C126 120 142 112 160 110 M106 146 C120 134 134 126 146 124" fill="none" stroke="#7a560c" stroke-width="1.6"/>
+     <circle cx="176" cy="128" r="3" fill="#7a560c"/>
+     <path d="M168 120 C174 116 182 117 186 120" fill="none" stroke="#7a560c" stroke-width="2"/>
+     <path d="M178 172 C182 170 186 170 189 172" fill="none" stroke="#7a560c" stroke-width="1.8"/>
+    </g>
+    <circle cx="160" cy="156" r="150" fill="none" stroke="#fff3c9" stroke-opacity=".5" stroke-width="2"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Хэсгүүд">
+ <a href="#tovch">Товч мэдээлэл</a><a href="#namtar">Намтар</a><a href="#on-tsag">Он цаг</a><a href="#gazriin-zurag">Газрын зураг</a><a href="#urlag">Египетийн урлаг</a><a href="#bodit">Бодит ба кино</a><a href="#elizabet">Элизабеттай харьцуулбал</a><a href="#barimt">Сонирхолтой баримт</a><a href="#domog">Үнэн үү, домог уу?</a><a href="#asuult">Өөрийгөө шалга</a>
+</nav>
+
+<section class="band" id="tovch"><div class="wrap">
+ <h2>Товч мэдээлэл</h2>
+ <div class="facts">
+  <div><b>Бүтэн нэр</b>Клеопатра VII Филопатор</div>
+  <div><b>Төрсөн</b>МЭӨ 69 он, Александриа хот</div>
+  <div><b>Нас барсан</b>МЭӨ 30 оны 8-р сар, 39 настай</div>
+  <div><b>Хаанчилсан</b>МЭӨ 51–30 он (21 жил)</div>
+  <div><b>Удам угсаа</b>Птолемейн удам, Македон-Грек гаралтай</div>
+  <div><b>Эцэг</b>Птолемей XII Авлет</div>
+  <div><b>Хүүхэд</b>4: Цезарион, Александр Гелиос, Клеопатра Селена, Птолемей Филадельф</div>
+  <div><b>Нэрийн утга</b>Грекээр «эцгийнхээ алдар»</div>
+ </div>
+</div></section>
+
+<section class="band" id="namtar" style="padding-top:0"><div class="wrap">
+ <h2>Намтар</h2>
+ <div class="bio">
+  <div class="chap"><div class="yr">МЭӨ 69</div><div><h3>Бага нас ба боловсрол</h3>
+   <p>Клеопатра Египетийн нийслэл, тухайн үеийн шинжлэх ухааны төв болох Александриа хотод төрсөн. Энэ хотод дэлхийд алдартай Александрийн номын сан байв. Түүний удам болох Птолемейчүүд Их Александрын жанжин Птолемей I-ээс эхтэй бөгөөд Египетийг 300 орчим жил захирсан.</p>
+   <p>Клеопатра математик, гүн ухаан, одон орон, уран илтгэх ухаан сурсан. Эртний түүхч Плутархын бичсэнээр тэрээр олон ард түмний хэлээр орчуулагчгүй ярьдаг байжээ. Мөн Египет хэлийг сурсан Птолемейн удмын анхны хаан болсон.</p></div></div>
+  <div class="chap"><div class="yr">МЭӨ 51</div><div><h3>Хаан ширээнд суусан нь</h3>
+   <p>Эцэг нь нас бармагц 18 настай Клеопатра 10 настай дүү Птолемей XIII-тай хамт улсаа захирах болов. Удалгүй дүүгийн зөвлөхүүд түүнийг ордноос хөөсөн тул Клеопатра Сири рүү очиж өөрийн цэрэг цуглуулжээ.</p></div></div>
+  <div class="chap"><div class="yr">МЭӨ 48</div><div><h3>Юлий Цезарь</h3>
+   <p>Ромын жанжин Юлий Цезарь Александрид иржээ. Домогт өгүүлснээр Клеопатра дайсандаа баригдахгүйн тулд хивс буюу ор дэрний уутанд ороогдон ордонд нууцаар орж Цезарьтай уулзсан гэдэг. Цезарь түүнийг дэмжиж, дараагийн дайнд Птолемей XIII Нил мөрөнд живж нас барав.</p>
+   <p>МЭӨ 47 онд Клеопатра хүү Цезарионыг төрүүлэв. Тэр Ромд 2 жил орчим амьдарсан боловч МЭӨ 44 оны 3-р сарын 15-нд Цезарь алагдсаны дараа Египет рүүгээ буцсан.</p></div></div>
+  <div class="chap"><div class="yr">МЭӨ 41</div><div><h3>Марк Антони</h3>
+   <p>Ромын нөгөө хүчирхэг удирдагч Марк Антони Клеопатрыг Тарс хотод дуудав. Клеопатра алтан хөлөгт ягаан далбаатай, гайхалтай сүр жавхлантай ирж түүний сэтгэлийг татсан гэдэг. Тэд холбоотон, хань болж, гурван хүүхэдтэй болжээ.</p>
+   <p>МЭӨ 34 онд Антони Ромын зүүн нутгуудыг Клеопатра болон хүүхдүүдэд нь хуваан өгсөн нь («Александрийн бэлэг») Ромчуудын уурыг хүргэв.</p></div></div>
+  <div class="chap"><div class="yr">МЭӨ 31–30</div><div><h3>Акциумын тулалдаан ба төгсгөл</h3>
+   <p>Цезарийн өргөмөл хүү Октавиан Клеопатрад дайн зарласан. МЭӨ 31 оны 9-р сарын 2-нд Грекийн эрэгт болсон Акциумын далайн тулалдаанд Антони, Клеопатра хоёр ялагдав. Дараа жил нь Октавиан Александрийг эзлэхэд Антони амиа хорлож, Клеопатра ч мөн нас барсан. Уламжлалт домогт түүнийг хорт могойд (кобра) хатгуулсан гэдэг ч түүхчид энэ талаар одоо ч маргалддаг.</p>
+   <p>Ингэснээр Египет Ромын муж болж, 3000 жил үргэлжилсэн фараонуудын эрин дуусав. Октавиан хожим Ромын анхны эзэн хаан Август болжээ.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="on-tsag" style="background:var(--card)"><div class="wrap">
+ <h2>Он цагийн хэлхээс</h2>
+ <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="gazriin-zurag"><div class="wrap">
+ <h2>Түүний ертөнц</h2>
+ <p>Клеопатрагийн амьдралд гол үүрэг гүйцэтгэсэн газрууд (схемчилсэн зураг, масштабгүй).</p>
+ <div class="fig">
+  <svg viewBox="0 0 640 360" role="img" aria-label="Газар дундын тэнгисийн схем газрын зураг">
+   <rect x="0" y="0" width="640" height="360" rx="12" fill="#2f6fb5" fill-opacity=".18"/>
+   <path d="M0 0 H640 V70 C560 60 520 96 470 84 C430 74 400 40 340 52 C300 60 290 110 250 96 C220 86 210 40 170 36 C130 32 120 90 90 120 C70 140 30 120 0 130 Z" fill="#c9a24a" fill-opacity=".35"/>
+   <path d="M0 360 V300 C80 290 160 300 240 296 C300 292 340 300 380 296 L410 262 C440 252 470 258 500 262 C540 268 600 250 640 230 V360 Z" fill="#c9a24a" fill-opacity=".35"/>
+   <path d="M432 262 C436 300 440 330 446 360" fill="none" stroke="#2f6fb5" stroke-width="5" stroke-linecap="round"/>
+   <text x="250" y="255" text-anchor="middle" font-size="16" fill="currentColor" opacity=".7" font-style="italic">Газар дундын тэнгис</text>
+   <text x="454" y="338" font-size="14" fill="currentColor" opacity=".75">Нил мөрөн</text>
+   <g fill="none" stroke="#d4a62a" stroke-width="3" stroke-dasharray="7 7">
+    <path d="M425 255 C360 200 230 150 130 92"/><path d="M425 255 C470 200 520 150 535 108"/>
+   </g>
+   <g font-size="15" font-weight="700" fill="currentColor">
+    <circle cx="425" cy="255" r="9" fill="#173a8c" stroke="#fff" stroke-width="3"/><text x="330" y="284">Александриа</text>
+    <circle cx="130" cy="92" r="8" fill="#b3261e" stroke="#fff" stroke-width="3"/><text x="92" y="74">Ром</text>
+    <circle cx="535" cy="108" r="8" fill="#b3261e" stroke="#fff" stroke-width="3"/><text x="548" y="102">Тарс</text>
+    <circle cx="282" cy="118" r="8" fill="#b3261e" stroke="#fff" stroke-width="3"/><text x="294" y="140">Акциум</text>
+   </g>
+   <g font-size="13" fill="currentColor" opacity=".8">
+    <text x="96" y="160">МЭӨ 46–44: Ромд</text><text x="486" y="186">МЭӨ 41: Антонитой</text><text x="214" y="108">МЭӨ 31: тулалдаан</text>
+   </g>
+  </svg>
+ </div>
+</div></section>
+
+<section class="band" id="urlag" style="padding-top:0"><div class="wrap">
+ <h2>Эртний Египетийн урлаг</h2>
+ <p>Клеопатра 3000 жилийн түүхтэй Египетийн соёлын өв залгамжлагч байв. Доорх ханын зургууд түүнээс 1000 гаруй жилийн өмнө, Шинэ хаант улсын үед зурагдсан бөгөөд Египетийн хатад, язгууртан эмэгтэйчүүдийн хувцас, гоёл ямар байсныг харуулдаг.</p>
+ <div class="gal">
+  <figure><img src="img/yazguurtan.jpg" alt="Толгой дээрээ анхилуун тосны конустай, хүзүүндээ өргөн зүүлттэй Египет эмэгтэй — булшны ханын зураг" loading="lazy">
+   <figcaption><b>Египетийн язгууртан эмэгтэй</b>Фивийн булшны ханын зураг. Толгой дээрх цагаан конус нь найрын үеэр зүүдэг анхилуун тос, хүзүүнийх нь өргөн зүүлтийг «усех» гэдэг.</figcaption></figure>
+  <figure><img src="img/maat.jpg" alt="Далавчаа дэлгэн өвдөг сөгдсөн Египетийн бурхан — булшны ханын зураг" loading="lazy">
+   <figcaption><b>Далавчаа дэлгэсэн бурхан</b>Хааны булшны ханын зураг. Ийм далавчтай бурхад фараоныг хамгаалдаг гэж үздэг байв. Клеопатра өөрийгөө Египетийн хамгийн хүндтэй бурхан Исидатай адилтган «Шинэ Исида» хэмээн нэрлүүлдэг байжээ.</figcaption></figure>
+ </div>
+ <p class="note" style="margin-top:12px">Анхааруулга: эдгээр нь Клеопатрагийн хөрөг биш. Түүний өөрийн үеийн дүрс зөвхөн зоос, баримал дээр л үлдсэн.</p>
+</div></section>
+
+<section class="band" id="bodit" style="background:var(--card)"><div class="wrap">
+ <h2>Бодит Клеопатра ба кинон дахь Клеопатра</h2>
+ <p>Клеопатраг ихэнх хүн хар шулуун үстэй, нүдээ зузаан будсан, Египет титэмтэй бүсгүй гэж төсөөлдөг. Энэ дүр төрх голдуу 1917, 1934, 1963 оны Холливудын кинонуудаас гаралтай. Харин түүний амьд байх үеийн зоос, баримал өөр зүйлийг өгүүлдэг.</p>
+ <div class="vs">
+  <figure><img class="vsimg fit" src="img/bodit.jpg" alt="Клеопатрагийн зоос, Берлиний гантиг баримал болон тэдгээр дээр үндэслэн сэргээсэн царай"><figcaption><b>Бодит төрх</b>Түүний үеийн зоос, Берлиний баримал, тэдгээр дээр үндэслэн сэргээсэн царай</figcaption></figure>
+  <figure><img class="vsimg" src="img/kino.jpg" alt="Алтан сэнтий дээр суусан, Египет хувцастай бүсгүйн орчин үеийн зураг"><figcaption><b>Кинон дахь төрх</b>Орчин үеийн уран сайхны зураг — бодит Клеопатра биш</figcaption></figure>
+ </div>
+ <h3 style="margin-top:8px">Түүний үеийн дүрслэлүүд юу өгүүлдэг вэ?</h3>
+ <div class="ev">
+  <div class="card"><h3>Баримлууд</h3><p>Клеопатраг амьд байхад урласан гэж үздэг Грек-Ромын маягийн ердөө 3 толгой баримал, Египет маягийн цөөн хэдэн хөшөө л үлджээ. Тэдгээр нь Берлиний Altes Museum, Каирын музей, Ватиканы музей, Санкт-Петербургт хадгалагддаг. Гайхалтай нь эдгээр баримал бүгд өөр өөр эмэгтэй шиг харагддаг.</p></div>
+  <div class="card"><h3>Зоос</h3><p>Египетэд цутгасан зоосон дээр тэрээр том махир хамартай, эрэгтэйлэг төрхтэй. Хүч чадлаа харуулахын тулд эцгийнхээ чийрэг эрүүг санаатайгаар дуурайлгасан байж магадгүй. МЭӨ 36 оны мөнгөн зоосон дээр толгойдоо хааны тууз, сувдан чимэглэлтэй хувцастай бөгөөд ар талд нь Марк Антони байдаг. Түүний царайг Антонитой төстэй болгожээ. Зоос бүр улс төрийн зорилгоосоо хамааран өөр дүр харуулдаг.</p></div>
+  <div class="card"><h3>Египет маягийн хөрөг</h3><p>Египетийн ард түмэнд зориулан тэрээр өөрийгөө уламжлалт Египет хатны төрхөөр дүрслүүлдэг байв. Жишээлбэл, хүү Цезарионтойгоо хамт бурхдад тахил өргөж буй сүмийн сийлбэр байдаг.</p></div>
+  <div class="card"><h3>Эртний түүхчид</h3><p>Ромын түүхчид түүнд ихэвчлэн дайсагнадаг байв. Плутарх түүний гоо үзэсгэлэнг «огт зүйрлэшгүй биш» гэсэн ч хоолой, оюун ухаан нь хүмүүсийг татдаг байсан гэж бичжээ. Харин 200 гаруй жилийн дараа амьдарсан Кассий Дион түүнийг гайхалтай үзэсгэлэнтэй, сайхан хоолойтой гэж бичжээ.</p></div>
+  <div class="card"><h3>Орчин үеийн сэргээлт</h3><p>Кембрижийн их сургуулийн эрдэмтэн Салли Анн Эштон Клеопатрагийн үеийн бөгж болон бусад олдвор дээр үндэслэн түүний царайг сэргээн зуржээ. Түүний үр дүнд Клеопатра холимог гаралтай эмэгтэй байсан гэж гарсан. Гэвч Птолемейчүүд ихэвчлэн төрөл төрөгсөдтэйгөө гэрлэдэг байсан тул энэ дүгнэлтэд эргэлздэг хүмүүс бий.</p></div>
+ </div>
+ <table class="cmp">
+  <thead><tr><th></th><th>Бодит Клеопатра</th><th>Кино, номын хавтас</th></tr></thead>
+  <tbody>
+   <tr><th>Үс</th><td data-l="Бодит Клеопатра">Грек маягийн «амтат гуа» засал: үсээ эгнээ болгон самнаад ард нь боодог байв</td><td data-l="Кино, номын хавтас">Хар, шулуун, урд талдаа тэгш тайрсан богино үс</td></tr>
+   <tr><th>Толгойн гоёл</th><td data-l="Бодит Клеопатра">Зоосон дээр хааны цагаан туузтай (диадем). Египетийн сүмийн сийлбэрт уламжлалт Египет титэмтэй дүрслэгдсэн</td><td data-l="Кино, номын хавтас">Алтан могой, шувуутай гялалзсан титэм, заримдаа Нефертитигийн хөх титэм</td></tr>
+   <tr><th>Нүүр будалт</th><td data-l="Бодит Клеопатра">Египетчүүд нүдээ хар будгаар (коль) тойруулан будах нь түгээмэл байсан тул будаж байсан байж магадгүй, баттай мэдээ байхгүй</td><td data-l="Кино, номын хавтас">Сарвуу шиг сунгасан зузаан хар зураас</td></tr>
+   <tr><th>Царай</th><td data-l="Бодит Клеопатра">Зоосон дээр гоолиг хамартай, Грек төрхтэй</td><td data-l="Кино, номын хавтас">Тухайн үеийн жүжигчин эсвэл загвар өмсөгчийн царай</td></tr>
+   <tr><th>Бид хаанаас мэдэх вэ</th><td data-l="Бодит Клеопатра">Түүний үеийн зоос, баримал, түүхчдийн бичвэр</td><td data-l="Кино, номын хавтас">Кино, зураг, хиймэл оюунаар бүтээсэн зураг</td></tr>
+  </tbody>
+ </table>
+ <p class="note" style="margin-top:14px">Дүгнэлт: Клеопатра яг ямар царайтай байсныг хэн ч баттай мэдэхгүй. Кинон дахь дүр нь гоё ч гэсэн уран сайхны төсөөлөл юм. Анхаар: хавтгай оройтой хөх титэм Клеопатрагийнх биш, түүнээс 1300 жилийн өмнө амьдарсан Нефертити хатных.</p>
+ <a class="trl" href="https://www.youtube.com/watch?v=BkhKhhamX0I" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"></span><div><b>«Cleopatra» (1963) киноны трейлер үзэх</b><span>Элизабет Тейлор, Ричард Бартон, Рекс Харрисон. 4 Оскар хүртсэн. «Холливудын Клеопатра»-гийн дүр төрх яг энэ киноноос эхтэй. Трейлер англи хэлээр, 4 мин 48 сек.</span><em>YouTube дээр нээгдэнэ · Movieclips Classic Trailers</em></div></a>
+</div></section>
+
+<section class="band" id="elizabet"><div class="wrap">
+ <h2>Элизабет I-тэй харьцуулбал</h2>
+ <p>Хоёр хатан 1600 жилийн зайтай амьдарсан ч олон зүйлээрээ төстэй.</p>
+ <table class="cmp">
+  <thead><tr><th></th><th>Клеопатра VII</th><th>Элизабет I</th></tr></thead>
+  <tbody>
+   <tr><th>Амьдарсан</th><td data-l="Клеопатра VII">МЭӨ 69–30</td><td data-l="Элизабет I">1533–1603</td></tr>
+   <tr><th>Хаанчилсан</th><td data-l="Клеопатра VII">21 жил</td><td data-l="Элизабет I">44 жил</td></tr>
+   <tr><th>Удам</th><td data-l="Клеопатра VII">Птолемейн удмын сүүлчийн бодит захирагч</td><td data-l="Элизабет I">Тюдорын удмын сүүлчийн хаан</td></tr>
+   <tr><th>Хэл</th><td data-l="Клеопатра VII">Олон хэл, Египет хэл сурсан анхны Птолемей</td><td data-l="Элизабет I">Латин, грек, франц, итали, испани</td></tr>
+   <tr><th>Гэр бүл</th><td data-l="Клеопатра VII">Цезарь, Антонитой холбоотон, 4 хүүхэдтэй</td><td data-l="Элизабет I">Хэзээ ч гэрлээгүй, хүүхэдгүй</td></tr>
+   <tr><th>Гол дайсан</th><td data-l="Клеопатра VII">Ром (Октавиан)</td><td data-l="Элизабет I">Испани (Филипп II)</td></tr>
+   <tr><th>Тэнгисийн тулалдаан</th><td data-l="Клеопатра VII">Акциум, МЭӨ 31 — ялагдсан</td><td data-l="Элизабет I">Армада, 1588 — ялсан</td></tr>
+  </tbody>
+ </table>
+ <p class="note" style="margin-top:14px">Мөн үзээрэй: <a href="elizabeth.html" style="color:var(--gold2)">Элизабет I — намтар</a></p>
+</div></section>
+
+<section class="band" id="barimt" style="padding-top:0"><div class="wrap">
+ <h2>Сонирхолтой баримт</h2>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="domog" style="background:var(--card)"><div class="wrap">
+ <h2>Үнэн үү, домог уу?</h2>
+ <p>Клеопатрагийн тухай интернэт, бичлэгт олон сонирхолтой түүх тархсан байдаг. Таамаглаад, дараа нь «Хариу» дээр дарж шалгаарай.</p>
+ <div class="myth">
+  <details><summary>Клеопатра Египет хүн байсан</summary><div class="ans"><span class="v f">Домог</span><p>Тэр Македон-Грек гаралтай Птолемейн удмынх. Египетийг захирсан ч удам нь Грек байв.</p></div></details>
+  <details><summary>Клеопатра дэлхийн хамгийн үзэсгэлэнтэй эмэгтэй байсан</summary><div class="ans"><span class="v h">Тодорхойгүй</span><p>Эртний түүхчид өөр өөрөөр бичсэн. Плутарх түүний гоо үзэсгэлэн харахад гайхмаар биш, харин яриа, оюун ухаан, сэтгэл татам зан нь хүмүүсийг татдаг байсан гэжээ. Кассий Дион харин гайхалтай үзэсгэлэнтэй гэж бичсэн ч тэр Клеопатрагаас 200 гаруй жилийн дараа амьдарсан. Зоос дээр тэр том хамартай, эрс төрхтэй. «Хамгийн үзэсгэлэнтэй» гэдэг дүр ихэвчлэн хожмын уран зураг, кинонд бий болсон.</p></div></details>
+  <details><summary>Цезарьт хивсэнд ороогдож очсон</summary><div class="ans"><span class="v h">Хагас үнэн</span><p>Плутархын бичсэнээр тэр хивс биш, ор дэрний уутанд ороогдож, туслах нь үүрч ордонд оруулсан. Хивсний хувилбар хожим кинонд гарсан.</p></div></details>
+  <details><summary>Сувдаа цуунд уусгаж уугаад мөрийцөнд хожсон</summary><div class="ans"><span class="v h">Эргэлзээтэй</span><p>Эртний Ромын зохиолч Плиний ийм түүх бичсэн: Антонитой хамгийн үнэтэй зоог хэн хийх вэ гэж мөрийцсөн гэдэг. Гэвч том сувд цуунд хурдан уусдаггүй тул энэ түүх хэтрүүлэг байх магадлалтай.</p></div></details>
+  <details><summary>Илжигний сүүгээр угаал үйлддэг байсан</summary><div class="ans"><span class="v f">Домог</span><p>Эртний эх сурвалжид Клеопатрагийн тухай ийм зүйл байхгүй. Эртний зохиолчид илжигний сүүтэй угаалгыг Ромын эзэн хаан Нероны эхнэр Поппеятай холбож бичсэн.</p></div></details>
+  <details><summary>Дүү нартайгаа гэрлэсэн</summary><div class="ans"><span class="v t">Үнэн</span><p>Птолемейчүүдийн заншлаар тэр дүү Птолемей XIII, дараа нь Птолемей XIV-тэй хамт захирахын тулд ёслолын журмаар гэрлэж байжээ.</p></div></details>
+  <details><summary>Лондон, Нью-Йоркт байдаг «Клеопатрагийн зүү» обелискийг тэр босгосон</summary><div class="ans"><span class="v f">Домог</span><p>Эдгээр обелиск Клеопатрагаас 1400 орчим жилийн өмнө хийгдсэн. Түүнийг нас барсны дараа Ромчууд Александрид зөөж авчирсан болохоор зөвхөн нэр нь холбогдсон.</p></div></details>
+  <details><summary>Кобрад хатгуулж нас барсан</summary><div class="ans"><span class="v h">Тодорхойгүй</span><p>Энэ бол хамгийн алдартай хувилбар. Гэвч Плутарх өөрөө ч юу болсныг хэн ч баттай мэдэхгүй гэж бичсэн. Хор уусан байж ч магадгүй.</p></div></details>
+  <details><summary>Тэр маш баян байсан</summary><div class="ans"><span class="v h">Хагас үнэн</span><p>Египет тухайн үеийн Газар дундын тэнгисийн хамгийн баян улс байсан нь үнэн. Харин интернэтэд гардаг «95 тэрбум доллар» гэх мэт тоо зохиомол.</p></div></details>
+  <details><summary>Эгчээ алуулсан</summary><div class="ans"><span class="v t">Үнэн</span><p>МЭӨ 41 онд Клеопатрагийн хүсэлтээр Марк Антони түүний эгч Арсиноя IV-ийг алуулсан. Тэр үед хаан ширээний төлөөх тэмцэл маш хэрцгий байв.</p></div></details>
+ </div>
+</div></section>
+
+<section class="band dark" id="asuult"><div class="wrap">
+ <h2>Өөрийгөө шалгаарай</h2>
+ <div id="quiz"></div>
+ <p><span id="score">0 / 6</span> &nbsp; <button id="reset" type="button">Дахин эхлэх</button></p>
+</div></section>
+
+<footer class="band"><div class="wrap src">
+ <p>Мөн үзээрэй: <a href="elizabeth.html">Элизабет I — намтар</a></p>
+ <p><b>Эх сурвалж:</b> Плутарх, «Антонийн намтар»; <a href="https://www.britannica.com/biography/Cleopatra-queen-of-Egypt">Britannica — Cleopatra</a>; <a href="https://en.wikipedia.org/wiki/Cleopatra">Wikipedia — Cleopatra</a>; <a href="https://moco-choco.com/2016/04/20/what-did-cleopatra-really-look-like/">Moco-choco — What did Cleopatra really look like?</a>.</p>
+ <p>Зоос, газрын зургийг энэ хуудсанд зориулан зурав; ханын зургууд болон харьцуулах зургуудыг А. Мишээл сонгосон. Сэргээн зурсан царайны зохиогч тодорхойгүй (moco-choco.com нийтлэлээс). Зоосон дээрх грек бичээс нь «Эцгээ хайрлагч хатан Клеопатрагийн» гэсэн утгатай.<br>Бэлтгэсэн: А. Мишээл, 8-р анги · Octolearn London School · Сургуулийн санаачилга төсөл · 2026</p>
+</div></footer>
+
+<script>
+{
+const ev=[["МЭӨ 69","Александриа хотод төрөв"],["МЭӨ 51","18 настайдаа хаан ширээнд суув"],["МЭӨ 48","Юлий Цезарьтай уулзав"],["МЭӨ 47","Хүү Цезарион төрөв"],["МЭӨ 44","Цезарь Ромд алагдав"],["МЭӨ 41","Тарс хотод Марк Антонитой уулзав"],["МЭӨ 40","Ихэр хүүхэд — Александр Гелиос, Клеопатра Селена төрөв"],["МЭӨ 34","«Александрийн бэлэг»"],["МЭӨ 31","Акциумын далайн тулалдаанд ялагдав"],["МЭӨ 30","Нас барав; Египет Ромын муж болов"]];
+document.getElementById('tl').innerHTML=ev.map(e=>`<li><b>${e[0]}</b><span>${e[1]}</span></li>`).join('');
+const fc=[["Пирамид түүний хувьд ч эртний байсан","Их пирамид МЭӨ 2560 онд баригдсан. Клеопатра түүнээс 2500 жилийн дараа төрсөн. Харин Клеопатрагаас хүн Сар дээр буусан 1969 он хүртэл ердөө 2040 жил өнгөрсөн. Өөрөөр хэлбэл, Клеопатра пирамид барьсан хүмүүсээс илүү бидэнтэй ойр цаг үед амьдарч байжээ.",'<div class="ptl" aria-label="Он цагийн шугам: Их пирамид МЭӨ 2560, Клеопатра МЭӨ 69, Сар дээр буусан 1969"><div class="seg a" style="left:0;width:55%"><span>≈ 2490 жил</span></div><div class="seg b" style="left:55%;width:45%"><span>≈ 2040 жил</span></div><i style="left:0"></i><i style="left:55%"></i><i style="left:100%"></i><b style="left:0;transform:translateX(-8px);text-align:left">Пирамид<br>МЭӨ 2560</b><b style="left:55%">Клеопатра<br>МЭӨ 69</b><b style="left:100%;transform:translateX(calc(-100% + 8px));text-align:right">Сар<br>1969</b></div>'],["Египет биш Грек","Птолемейчүүд Македон-Грек гаралтай байсан. Гэвч Клеопатра ард түмэндээ ойр байхын тулд Египет хэл сурч, Египетийн бурхдын ёслолд оролцдог байв."],["Гоо үзэсгэлэнгээс илүү ухаан","Плутарх: түүний гоо үзэсгэлэн гайхалтай биш ч яриа, ухаан, сэтгэл татам зан нь хэнийг ч татдаг байсан гэж бичжээ."],["Зоосон дээрх дүрс","Клеопатрагийн өөрийн цаг үеийн хөрөг гол төлөв зоос, баримал дээр л хадгалагдан үлджээ. Ийм зоос, баримал одоо Берлин, Ватикан зэрэг музейд бий."],["Жүжиг, кинонд","Шекспир 1606 онд «Антони ба Клеопатра» жүжгээ бичсэн. Түүний тухай олон зуун ном, кино бүтээгдсэн."],["Эзэнт гүрний төгсгөл","Түүний нас баралт фараонуудын 3000 жилийн эрин дуусч, Ромын эзэнт гүрэн эхэлсэн түүхэн зааг болсон."]];
+document.getElementById('cards').innerHTML=fc.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p>${c[2]||''}</div>`).join('');
+const qs=[["Клеопатра аль хотод төрсөн бэ?",["Каир","Александриа","Ром"],1,"Александриа — Египетийн тухайн үеийн нийслэл."],["Тэр хэдэн жил хаанчилсан бэ?",["10","21","35"],1,"МЭӨ 51-ээс МЭӨ 30 он хүртэл, 21 жил."],["Клеопатрагийн удам ямар гаралтай вэ?",["Македон-Грек","Ром","Перс"],0,"Птолемейчүүд Их Александрын жанжнаас гаралтай."],["Акциумын тулалдаан ямар тулалдаан байв?",["Цөлийн","Далайн","Уулын"],1,"МЭӨ 31 онд Грекийн эрэгт болсон далайн тулалдаан."],["Хавтгай оройтой алдарт хөх титэм хэнийх вэ?",["Клеопатра","Нефертити","Исида"],1,"Нефертити Клеопатрагаас 1300 орчим жилийн өмнө амьдарсан."],["Клеопатрагийн дараа Египет юу болсон бэ?",["Персийн муж","Ромын муж","Бие даасан улс"],1,"Октавиан (Август) Египетийг Ромын муж болгосон."]];
+const qz=document.getElementById('quiz'),sc=document.getElementById('score');let pts=0,done=0;
+const render=()=>{pts=0;done=0;sc.textContent='0 / '+qs.length;
+qz.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="fb" id="fb${i}"></p></div>`).join('');};
+qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o,q=qs[i];
+const box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;done++;
+if(j===q[2]){b.classList.add('y');pts++;document.getElementById('fb'+i).textContent='Зөв! '+q[3];}
+else{b.classList.add('n');box.children[q[2]].classList.add('y');document.getElementById('fb'+i).textContent='Буруу. '+q[3];}
+sc.textContent=pts+' / '+qs.length+(done===qs.length?(pts===qs.length?' — Гайхалтай!':' — Сайн байна!'):'');});
+document.getElementById('reset').addEventListener('click',render);
+render();
+}
+</script>
+</body>
+</html>

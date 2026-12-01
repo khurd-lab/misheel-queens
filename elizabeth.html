@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Элизабет I — намтар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=UnifrakturMaguntia&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дунд сургуулийн сурагчид зориулсан, тод, ойлгомжтой музейн тайлбар
+   IDEA: Тюдорын ордны тамга, сарнай бүхий хааны зарлиг
+   PICTURE: титэмтэй Тюдорын сарнай, Армадын замын схем газрын зураг
+   COLOUR and TYPE: час улаан (Тюдор) + алт; Cormorant Garamond гарчиг, Inter бичвэр
+   LAYOUT: улаан баннер → товч мэдээлэл → намтар → он цаг → газрын зураг → харьцуулалт → баримт → домог → асуулт */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150a0d);--ink:light-dark(#22161a,#f3eef0);--mut:light-dark(#5e4c52,#bfaeb4);
+--lap:light-dark(#7d1428,#5a0e1d);--gold:#d4a62a;--gold2:light-dark(#9a6f0c,#e8c25a);
+--card:light-dark(#faf4f5,#22121a);--line:light-dark(#ead9dd,#3a2129)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(42px,7vw,68px)}h2{font-size:clamp(30px,4vw,44px);color:var(--gold2)}h3{font-size:25px}
+p{margin:0 0 1em;max-width:68ch}
+.hero{background:repeating-linear-gradient(45deg,rgba(212,166,42,.10) 0 2px,transparent 2px 34px),repeating-linear-gradient(-45deg,rgba(212,166,42,.10) 0 2px,transparent 2px 34px),var(--lap);color:#fff;border-bottom:6px double var(--gold)}
+.en{font-family:UnifrakturMaguntia,"Cormorant Garamond",serif;font-weight:400}
+.hero .en{display:block;font-size:clamp(22px,3vw,30px);color:var(--gold);margin:-4px 0 12px}
+.motto{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:#f6e4e8;margin:0 0 14px}
+h2 small{display:block;font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:20px;color:var(--mut);margin-top:4px}
+.band>.wrap>h2{padding-bottom:10px;border-bottom:3px double var(--gold);display:inline-block}
+.dark{background:repeating-linear-gradient(45deg,rgba(212,166,42,.10) 0 2px,transparent 2px 34px),repeating-linear-gradient(-45deg,rgba(212,166,42,.10) 0 2px,transparent 2px 34px),var(--lap);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .sub{font-size:19px;color:#f6e4e8}
+.hero .who{display:inline-block;margin-top:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:12px;font-size:14px}
+.emb{width:100%;max-width:400px;aspect-ratio:1;justify-self:center}
+.emb svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@media(prefers-reduced-motion:no-preference){.emb svg{animation:tilt 7s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(3deg) translateY(-6px)}}}
+.por{margin:0;justify-self:center;width:100%;max-width:360px}
+.por img{display:block;width:100%;height:auto;border:8px solid var(--gold);outline:2px solid #fff3c9;outline-offset:-14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.por figcaption{text-align:center;font-size:14px;color:#f6e4e8;margin-top:10px}
+.trl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:22px;padding:18px 20px;border-radius:16px;background:#14110f;color:#fff;text-decoration:none;border:2px solid var(--gold)}
+.trl:hover,.trl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.trl .pl{width:64px;height:64px;border-radius:50%;background:#e62117;display:grid;place-items:center;flex:none}
+.trl .pl:after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.trl b{display:block;font-size:19px}.trl span{font-size:14px;color:#d9d2c8}
+.trl em{display:block;font-style:normal;color:var(--gold);font-size:14px;margin-top:4px}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:2px}.flist li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.flist .v{margin:0 8px 0 0}
+.gal{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal img{display:block;width:100%;height:auto}
+.gal figcaption{padding:14px 18px;font-size:15px}.gal figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;margin-bottom:4px}
+.dress{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+.pic{position:relative}.pic img{display:block;width:100%;height:auto;border-radius:12px;border:6px solid var(--gold)}
+.mk{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#7d1428;color:#fff;border:2px solid #fff;font:700 13px/22px Inter,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.legend{margin:0;padding:0;list-style:none;counter-reset:n}
+.legend li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.legend li:before{counter-increment:n;content:counter(n);width:26px;height:26px;border-radius:50%;background:#7d1428;color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center}
+.legend i{color:var(--mut);font-size:14px}
+.rose{width:64px;height:64px;float:left;margin:0 14px 6px 0}
+@media(max-width:760px){.gal,.dress{grid-template-columns:1fr}}
+@media(max-width:600px){.por{max-width:240px;order:-1}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--card);padding:14px 16px}.facts b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--gold);outline:none}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.bio{display:grid;gap:22px}
+.chap{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding-top:22px;border-top:1px solid var(--line)}
+.chap .yr{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:28px;color:var(--gold2);white-space:nowrap}
+blockquote{margin:0 0 1em;padding:10px 16px;border-left:4px solid var(--gold);background:var(--card);border-radius:0 10px 10px 0;max-width:64ch;font-style:italic}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:3px;background:var(--gold);border-radius:2px}
+.tl li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:44px;padding:9px 0;position:relative}
+.tl li:after{content:"";position:absolute;left:56px;top:16px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl b{text-align:right;font-family:"Cormorant Garamond",serif;font-size:21px;white-space:nowrap}
+.fig{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:8px}
+.fig svg{width:100%;height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card p{margin:0}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+.cmp thead th{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--gold2)}
+.cmp tbody th{font-weight:600;white-space:nowrap}
+.myth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.myth details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.myth summary{list-style:none;cursor:pointer;padding:16px 18px;min-height:44px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.myth summary::-webkit-details-marker{display:none}
+.myth summary:after{content:"Хариу";flex:none;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--gold);color:#22161a}
+.myth details[open] summary:after{content:"Хаах"}
+.myth summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:14px}
+.myth .ans{padding:0 18px 16px;font-size:15px}
+.v{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;margin-bottom:6px;color:#fff}
+.v.t{background:#11734b}.v.f{background:#b3261e}.v.h{background:#a66a00}
+.dark h2{color:var(--gold)}.dark h2 small{color:#f6e4e8}
+.q{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px;margin-bottom:14px}
+.q p{font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.opts button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opts button.y{background:#11734b;border-color:#5fd39c}.opts button.n{background:#3a0a12;border-color:#ff8a80}
+.fb{margin:10px 0 0;font-size:15px;min-height:1.5em;color:#f6e4e8}
+#score{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold)}
+#reset{font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--gold);color:#22161a;font-weight:700;cursor:pointer}
+.src{font-size:14px;color:var(--mut)}.src a{color:var(--gold2)}
+.note{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){.chap{grid-template-columns:1fr;gap:4px}.hero .wrap{grid-template-columns:1fr}.emb{max-width:250px;order:-1}
+.cmp thead{display:none}.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp th,.cmp td{display:block;border:0;padding:3px 0}.cmp td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--gold2)}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Элизабет I</h1>
+   <span class="en">Elizabeth I, Queen of England</span>
+   <p class="sub">Английн «Алтан үе»-ийг бүтээсэн хатан хаан. Олон хэл мэддэг, хэзээ ч гэрлээгүй, Испанийн Их Армадыг ялж, улсаа 44 жил удирдсан.</p>
+   <p class="motto">Уриа үг: «Video et taceo» — «Би харж байна, гэвч дуугүй байна»</p>
+   <span class="who">Бэлтгэсэн: А. Мишээл · 8-р анги · Octolearn London School</span>
+  </div>
+  <figure class="por"><img src="img/titem.jpg" alt="Элизабет I титэм залах ёслолын хувцастай, гартаа хааны таяг, бөмбөрцөг барьсан хөрөг"><figcaption>Титэм залах ёслолын хөрөг, 1559</figcaption></figure>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Хэсгүүд">
+ <a href="#tovch">Товч мэдээлэл</a><a href="#namtar">Намтар</a><a href="#khorog">Хөрөг зураг</a><a href="#khuvtsas">Хувцас</a><a href="#on-tsag">Он цаг</a><a href="#gazriin-zurag">Армадын зам</a><a href="#kino">Кинон дахь</a><a href="#kleopatra">Клеопатратай харьцуулбал</a><a href="#barimt">Сонирхолтой баримт</a><a href="#domog">Үнэн үү, домог уу?</a><a href="#asuult">Өөрийгөө шалга</a>
+</nav>
+
+<section class="band" id="tovch"><div class="wrap">
+ <h2>Товч мэдээлэл<small>At a Glance</small></h2>
+ <div class="facts">
+  <div><b>Нэр</b>Элизабет I (Элизабет Тюдор)</div>
+  <div><b>Төрсөн</b>1533 оны 9-р сарын 7, Лондон, Гринвичийн ордон</div>
+  <div><b>Нас барсан</b>1603 оны 3-р сарын 24, Ричмондын ордон, 69 настай</div>
+  <div><b>Хаанчилсан</b>1558–1603 он (44 жил)</div>
+  <div><b>Улс</b>Англи ба Ирланд</div>
+  <div><b>Удам</b>Тюдорын удмын сүүлчийн хаан</div>
+  <div><b>Эцэг, эх</b>Хаан Хенри VIII, Анн Болейн</div>
+  <div><b>Хоч</b>«Онгон хатан», «Глориана», «Сайн хатан Бесс»</div>
+ </div>
+</div></section>
+
+<section class="band" id="namtar" style="padding-top:0"><div class="wrap">
+ <h2>Намтар<small>Biography</small></h2>
+ <div class="bio">
+  <div class="chap"><div class="yr">1533</div><div><h3>Төрөлт ба хүнд бага нас</h3>
+   <p>Элизабет Английн хаан Хенри VIII болон түүний хоёр дахь эхнэр Анн Болейны охин болон төрсөн. Хенри VIII хүү хүсч байсан тул охин төрсөнд ихэд гонсойжээ. Элизабет 3 хүрээгүй байхад ээжийг нь эцэг нь цаазлуулж, өөрийг нь хууль ёсны өв залгамжлагч биш гэж зарласан.</p>
+   <p>Гэсэн хэдий ч тэр маш сайн боловсрол эзэмшсэн. Латин, грек, франц, итали, испани хэл сурч, түүх, гүн ухаан уншиж, хөгжим тоглодог байв. Багш Рожер Эскэм нь түүний ухааныг их магтдаг байжээ.</p></div></div>
+  <div class="chap"><div class="yr">1554</div><div><h3>Цамхагт хоригдсон гүнж</h3>
+   <p>Дүү Эдвард VI нас барсны дараа католик шашинтай төрсөн эгч Мэри I хатан болов. Мэриг эсэргүүцсэн бослого гарахад Элизабетыг хуйвалдаанд оролцсон хэмээн сэжиглэж, Лондонгийн цамхагт 2 сар орчим хорьжээ. Тэр амь насаараа эрсдэж байсан ч ухаалаг, болгоомжтой байснаар аврагдсан.</p></div></div>
+  <div class="chap"><div class="yr">1558</div><div><h3>Хатан хаан болсон нь</h3>
+   <p>Мэри I нас барахад 25 настай Элизабет хаан ширээнд суув. Тэр католик, протестант шашинтнуудын хооронд хагарсан улсыг тайвшруулахын тулд Английн сүмийг протестант чиглэлээр тогтоож, хэт туйлширсан хавчлагаас зайлсхийсэн. Уильям Сесил зэрэг ухаалаг зөвлөхүүдийг сонгож, тэдэнтэй 40 гаруй жил хамтран ажилласан.</p></div></div>
+  <div class="chap"><div class="yr">Гэрлээгүй</div><div><h3>«Онгон хатан»</h3>
+   <p>Европын олон хаан, ханхүү түүнд гэрлэх санал тавьсан ч Элизабет хэзээ ч гэрлээгүй. Гэрлэвэл нөхөр нь, эсвэл түүний улс Англид нөлөөлнө гэж болгоомжилсон байж магадгүй. Тэр өөрийгөө «Англитай гэрлэсэн» гэж хэлдэг байв. Америкийн Виржиниа муж түүний «Онгон хатан» хочоор нэрлэгдсэн.</p></div></div>
+  <div class="chap"><div class="yr">1587–1588</div><div><h3>Мэри Стюарт ба Испанийн Армада</h3>
+   <p>Шотландын хатан Мэри Стюарт өөрийн улсаасаа зугтаж Англид ирсэн боловч Элизабетыг түлхэн унагаах хуйвалдаануудын төвд байсаар 19 жил хоригдож, 1587 онд цаазлуулжээ.</p>
+   <p>Дараа жил нь Испанийн хаан Филипп II 130 орчим хөлөгтэй «Их Армада»-г Англи руу илгээв. Англичууд галт хөлөг ашиглан Армадыг тараан, дараа нь хүчтэй шуурга испаничуудыг Шотланд, Ирландын эргээр тойрон зугтахад хүргэж, олон хөлөг сүйрсэн. Энэ үеэр Элизабет цэргүүддээ:</p>
+   <blockquote>«Би сул дорой эмэгтэйн биетэй ч, хааны зүрх сэтгэлтэй.»</blockquote></div></div>
+  <div class="chap"><div class="yr">1603</div><div><h3>Алтан үе ба төгсгөл</h3>
+   <p>Түүний үед Шекспир, Марлоу нарын жүжгүүд тайзнаа тоглогдож, Лондонд Глобус театр баригдав. Фрэнсис Дрейк дэлхийг тойрон аялж, 1600 онд Зүүн Энэтхэгийн компани байгуулагдав. Энэ үеийг «Элизабетын алтан үе» гэдэг.</p>
+   <p>Элизабет 1603 онд 69 насандаа нас барав. Хүүхэдгүй байсан тул Шотландын хаан Жеймс VI Английн хаан Жеймс I болж, Тюдорын удам дуусгавар болжээ.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="khorog"><div class="wrap">
+ <h2>Хатны хөрөг зургууд<small>Portraits of the Queen</small></h2>
+ <p>Элизабетын үед хөрөг зураг бол хаан төрийн хүч чадлыг харуулах хэрэгсэл байсан. Зураг бүрт нууц утгатай бэлгэдэл нуугдаж байдаг.</p>
+ <div class="gal">
+  <figure><img src="img/armada.jpg" alt="Армадын хөрөг: гараа дэлхийн бөмбөрцөг дээр тавьсан хатан, ард нь далайн тулалдаан" loading="lazy">
+   <figcaption><b>Армадын хөрөг, 1588 орчим</b>Испанийн Армадыг ялсны дурсгалд зурсан. Зүүн цонхонд Английн галт хөлгүүд Армада руу дайрч, баруун цонхонд Испанийн хөлгүүд шуурганд сүйрч байна. Хатны гар дэлхийн бөмбөрцгийн Америк тив дээр байгаа нь Англи далай тэнгисийн их гүрэн болно гэсэн утгатай. Энэ хөргийн гурван хувилбар өнөөг хүртэл хадгалагдаж буй.</figcaption></figure>
+  <figure><img src="img/solongo.jpg" alt="Солонгын хөрөг: нүд, чихээр хээлсэн нөмрөгтэй, гартаа солонго барьсан хатан" loading="lazy">
+   <figcaption><b>Солонгын хөрөг, 1600 орчим</b>Хатан 67 настай байхдаа зурагдсан ч залуу бүсгүй мэт харагдана. Улбар шар нөмрөг дээр нь нүд, чих зурсан нь «хатан бүхнийг харж, сонсдог» гэсэн утгатай. Ханцуйн дээрх могой бол мэргэн ухааны бэлгэдэл. Латин бичээс «NON SINE SOLE IRIS» нь «Нар байхгүй бол солонго ч үгүй» гэсэн утгатай бөгөөд нар нь хатан өөрөө.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="khuvtsas" style="background:var(--card)"><div class="wrap">
+ <h2>Элизабетын үеийн хувцас<small>Elizabethan Fashion</small></h2>
+ <p>Дичлигийн хөрөг (1592 орчим) дээр хатан Английн газрын зураг дээр зогсож байна. Түүний хувцас бол Элизабетын үеийн хамгийн тансаг загвар. Дугаар бүр хувцасны нэг хэсгийг заана.</p>
+ <div class="dress">
+  <div class="pic"><img src="img/ditchley.jpg" alt="Дичлигийн хөрөг: цагаан тансаг даашинзтай хатан" loading="lazy"><span class="mk" style="left:43.9%;top:19.4%" aria-hidden="true">1</span><span class="mk" style="left:24.4%;top:31.3%" aria-hidden="true">2</span><span class="mk" style="left:82.8%;top:23.6%" aria-hidden="true">3</span><span class="mk" style="left:58.5%;top:36.4%" aria-hidden="true">4</span><span class="mk" style="left:29.2%;top:40.6%" aria-hidden="true">5</span><span class="mk" style="left:40%;top:44.7%" aria-hidden="true">6</span><span class="mk" style="left:37%;top:51.7%" aria-hidden="true">7</span><span class="mk" style="left:71.2%;top:51.7%" aria-hidden="true">8</span><span class="mk" style="left:79.9%;top:80.6%" aria-hidden="true">9</span></div>
+  <ol class="legend">
+   <li><div><b>Рафф</b> <i>(Ruff)</i><br>Нимгэн даавууг олон давхар нугалж хийсэн өргөн хүзүүвч. Хэдий том байна, төдий баян гэсэн үг.</div></li>
+   <li><div><b>Товгор ханцуй</b> <i>(Trunk / Cannon sleeves)</i><br>Мөрөөрөө товойж, бугуй руугаа нарийсдаг ханцуй, их буу шиг хэлбэртэй.</div></li>
+   <li><div><b>Унжсан ханцуй</b> <i>(Hanging sleeves)</i><br>Мөрнөөс ар тал руу унжсан гоёлын урт ханцуй. Гар гаргадаггүй, зөвхөн гоёлд зориулсан.</div></li>
+   <li><div><b>Цээжний хэсэг</b> <i>(Bodice)</i><br>Биед чанга барьсан дээд хэсэг, дотор нь хатуу банз, ясан хүрээтэй.</div></li>
+   <li><div><b>Гадуур даашинз</b> <i>(Fitted gown / Overskirt)</i><br>Урдаа задгай, доторх банзлаа харуулдаг гадуурх даашинз.</div></li>
+   <li><div><b>Стомакер</b> <i>(Stomacher)</i><br>Цээж, хэвлийн урд хавчуулдаг гурвалжин гоёлын хавтан, үнэт чулуу, сувдаар чимдэг.</div></li>
+   <li><div><b>Бүс</b> <i>(Girdle)</i><br>Бэлхүүсээр ороосон сувдан бүс, заримдаа сэнс, жижиг ном зүүдэг.</div></li>
+   <li><div><b>Бөмбөр хуниас</b> <i>(Drum ruffle)</i><br>Бэлхүүсний доор тойруулан хуниасласан даавуу. Банзлыг бөмбөр шиг өргөн харагдуулна.</div></li>
+   <li><div><b>Франц фартингейл</b> <i>(French farthingale)</i><br>Банзлын доор өмсдөг дугуй хүрээ. Банзлыг хүрд шиг тэлж, хатныг сүрлэг харагдуулдаг.</div></li>
+  </ol>
+ </div>
+</div></section>
+
+<section class="band" id="on-tsag" style="background:var(--card)"><div class="wrap">
+ <h2>Он цагийн хэлхээс<small>Timeline</small></h2>
+ <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="gazriin-zurag"><div class="wrap">
+ <h2>Испанийн Армадын зам, 1588<small>The Spanish Armada</small></h2>
+ <p>Армада Испаниас хөдөлж, Ла-Маншийн хоолойгоор дайран, Гравелины тулалдааны дараа Британийн арлыг тойрон буцсан (схемчилсэн зураг, масштабгүй).</p>
+ <div class="fig">
+  <svg viewBox="0 0 640 420" role="img" aria-label="Испанийн Армадын замын схем газрын зураг">
+   <rect width="640" height="420" rx="12" fill="#2f6fb5" fill-opacity=".16"/>
+   <path d="M300 40 L338 30 L352 70 L336 110 L360 150 L376 200 L394 250 L404 296 L366 316 L306 326 L276 312 L302 288 L284 258 L298 220 L272 190 L288 150 L268 112 L284 78 Z" fill="#c9a24a" fill-opacity=".45" stroke="#9a7a2c"/>
+   <path d="M196 188 C226 176 250 196 252 226 C254 262 232 290 204 286 C178 282 166 250 172 222 C174 204 182 194 196 188 Z" fill="#c9a24a" fill-opacity=".45" stroke="#9a7a2c"/>
+   <path d="M640 250 L520 268 L470 300 L446 340 L400 352 L380 420 L640 420 Z" fill="#c9a24a" fill-opacity=".45" stroke="#9a7a2c"/>
+   <path d="M330 420 L340 384 L320 372 L300 420 Z" fill="#c9a24a" fill-opacity=".45"/>
+   <path d="M330 404 C370 380 410 350 450 332 C480 318 488 300 478 270 C460 220 440 140 410 70 C396 30 350 10 300 16 C250 20 226 60 214 110 C200 150 150 180 140 230 C130 290 150 340 200 380 C230 404 280 410 320 410" fill="none" stroke="#b3192f" stroke-width="3" stroke-dasharray="8 7"/>
+   <g font-size="15" font-weight="700" fill="currentColor">
+    <circle cx="376" cy="296" r="8" fill="#7d1428" stroke="#fff" stroke-width="3"/><text x="320" y="282">Лондон</text>
+    <circle cx="474" cy="300" r="7" fill="#b3192f" stroke="#fff" stroke-width="3"/><text x="492" y="306">Гравелин</text>
+    <text x="300" y="80">Шотланд</text><text x="318" y="226">Англи</text><text x="180" y="244">Ирланд</text><text x="540" y="370">Франц</text><text x="246" y="400">Испани руу</text>
+   </g>
+   <g font-size="13" fill="currentColor" opacity=".85"><text x="500" y="150">Шуурганд хөлгүүд</text><text x="500" y="168">сүйрсэн</text><text x="410" y="372">1588 оны 7-р сар</text><text x="40" y="330">Ирландын эрэгт</text><text x="40" y="348">олон хөлөг живсэн</text></g>
+  </svg>
+ </div>
+</div></section>
+
+<section class="band" id="kino"><div class="wrap">
+ <h2>Кинон дахь Элизабет<small>Elizabeth on Film</small></h2>
+ <p>2007 оны «Elizabeth: The Golden Age» кинонд Кейт Бланшетт Элизабетын дүрийг бүтээсэн. Кино хувцасны дизайнаараа Оскар хүртсэн. Гэвч кино бол уран сайхны бүтээл тул бүх зүйл нь түүхэнд үнэн биш.</p>
+ <ul class="flist">
+   <li><span class="v t">Үнэн</span> Испанийн Их Армада 1588 онд Англи руу довтолж, ялагдсан.</li>
+   <li><span class="v t">Үнэн</span> Мэри Стюартыг хаан ширээнд суулгах хуйвалдаан илэрч, тэр 1587 онд цаазлагдсан.</li>
+   <li><span class="v t">Үнэн</span> Хатныг гэрлэж, өв залгамжлагч төрүүл гэж байнга шахдаг байсан.</li>
+   <li><span class="v t">Үнэн</span> Армадын үеэр хатан Тилберид цэргүүддээ алдарт үгээ хэлсэн.</li>
+   <li><span class="v h">Хэтрүүлсэн</span> Уолтер Рэлитэй романтик холбоо. Рэли хатны дотны ордныхон байсан ч кинон дахь хайрын түүх зохиомол.</li>
+   <li><span class="v h">Хэтрүүлсэн</span> Рэли Армадын тулалдааны баатар мэт харагдана. Бодит байдал дээр тэр Английн баруун өмнөд нутгийн хамгаалалтыг зохион байгуулсан.</li>
+   <li><span class="v h">Домогт үндэслэсэн</span> Хатан хуяг дуулга өмсөж, цагаан морь унан цэргүүдийн өмнө гарсан нь. Энэ бол хожмын домог, баттай нотолгоо байхгүй.</li>
+   <li><span class="v f">Зохиомол</span> Он цагийг шахсан. Кинонд 1585–1592 оны үйл явдлууд хэдхэн сарын дотор болж байгаа мэт харагддаг.</li>
+ </ul>
+ <a class="trl" href="https://www.youtube.com/watch?v=0wNboYbgYjo" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"></span><div><b>«Elizabeth: The Golden Age» (2007) киноны трейлер үзэх</b><span>Кейт Бланшетт, Клайв Оуэн, Жеффри Раш. Трейлер англи хэлээр.</span><em>YouTube дээр нээгдэнэ · Movieclips</em></div></a>
+</div></section>
+
+<section class="band" id="kleopatra" style="background:var(--card)"><div class="wrap">
+ <h2>Клеопатратай харьцуулбал<small>Two Queens</small></h2>
+ <p>Хоёр хатан 1600 жилийн зайтай амьдарсан ч олон зүйлээрээ төстэй.</p>
+ <table class="cmp">
+  <thead><tr><th></th><th>Клеопатра VII</th><th>Элизабет I</th></tr></thead>
+  <tbody>
+   <tr><th>Амьдарсан</th><td data-l="Клеопатра VII">МЭӨ 69–30</td><td data-l="Элизабет I">1533–1603</td></tr>
+   <tr><th>Хаанчилсан</th><td data-l="Клеопатра VII">21 жил</td><td data-l="Элизабет I">44 жил</td></tr>
+   <tr><th>Удам</th><td data-l="Клеопатра VII">Птолемейн удмын сүүлчийн бодит захирагч</td><td data-l="Элизабет I">Тюдорын удмын сүүлчийн хаан</td></tr>
+   <tr><th>Хэл</th><td data-l="Клеопатра VII">Олон хэл, Египет хэл сурсан анхны Птолемей</td><td data-l="Элизабет I">Латин, грек, франц, итали, испани</td></tr>
+   <tr><th>Гэр бүл</th><td data-l="Клеопатра VII">Цезарь, Антонитой холбоотон, 4 хүүхэдтэй</td><td data-l="Элизабет I">Хэзээ ч гэрлээгүй, хүүхэдгүй</td></tr>
+   <tr><th>Гол дайсан</th><td data-l="Клеопатра VII">Ром (Октавиан)</td><td data-l="Элизабет I">Испани (Филипп II)</td></tr>
+   <tr><th>Тэнгисийн тулалдаан</th><td data-l="Клеопатра VII">Акциум, МЭӨ 31 — ялагдсан</td><td data-l="Элизабет I">Армада, 1588 — ялсан</td></tr>
+  </tbody>
+ </table>
+ <p class="note" id="klink" style="margin-top:14px"></p>
+</div></section>
+
+<section class="band" id="barimt"><div class="wrap">
+ <h2>Сонирхолтой баримт<small>Curious Facts</small></h2>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="domog" style="background:var(--card)"><div class="wrap">
+ <h2>Үнэн үү, домог уу?<small>Fact or Myth?</small></h2>
+ <p>Элизабетын тухай олон түүх тархсан. Таамаглаад, дараа нь «Хариу» дээр дарж шалгаарай.</p>
+ <div class="myth" id="myth"></div>
+</div></section>
+
+<section class="band dark" id="asuult"><div class="wrap">
+ <h2>Өөрийгөө шалгаарай<small>Test Yourself</small></h2>
+ <div id="quiz"></div>
+ <p><span id="score">0 / 6</span> &nbsp; <button id="reset" type="button">Дахин эхлэх</button></p>
+</div></section>
+
+<footer class="band"><div class="wrap src"><svg class="rose" viewBox="0 0 320 320" aria-hidden="true">
+    <defs>
+     <g id="op"><circle cx="0" cy="-58" r="50"/></g>
+     <g id="ip"><circle cx="0" cy="-34" r="32"/></g>
+     <g id="sp"><path d="M0 -112 L13 -80 L0 -70 L-13 -80 Z"/></g>
+    </defs>
+    <circle cx="160" cy="160" r="156" fill="#f7ecd2"/>
+    <circle cx="160" cy="160" r="156" fill="none" stroke="#d4a62a" stroke-width="6"/>
+    <circle cx="160" cy="160" r="144" fill="none" stroke="#d4a62a" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <g transform="translate(160 186)">
+     <g fill="#2f6b3a" stroke="#1d4425" stroke-width="2"><use href="#sp" transform="rotate(36)"/><use href="#sp" transform="rotate(108)"/><use href="#sp" transform="rotate(180)"/><use href="#sp" transform="rotate(252)"/><use href="#sp" transform="rotate(324)"/></g>
+     <g fill="#b3192f" stroke="#6e0d1c" stroke-width="2.5"><use href="#op"/><use href="#op" transform="rotate(72)"/><use href="#op" transform="rotate(144)"/><use href="#op" transform="rotate(216)"/><use href="#op" transform="rotate(288)"/></g>
+     <circle r="62" fill="#b3192f"/>
+     <g fill="#ffffff" stroke="#c9a7ad" stroke-width="2"><use href="#ip" transform="rotate(36)"/><use href="#ip" transform="rotate(108)"/><use href="#ip" transform="rotate(180)"/><use href="#ip" transform="rotate(252)"/><use href="#ip" transform="rotate(324)"/></g>
+     <circle r="38" fill="#ffffff"/>
+     <circle r="20" fill="#e2b33a" stroke="#9a6f0c" stroke-width="2"/>
+     <g fill="#9a6f0c"><circle cx="0" cy="-9" r="2.4"/><circle cx="8" cy="-3" r="2.4"/><circle cx="5" cy="7" r="2.4"/><circle cx="-5" cy="7" r="2.4"/><circle cx="-8" cy="-3" r="2.4"/><circle r="2.4"/></g>
+    </g>
+    <g transform="translate(160 66)" stroke="#8a6209" stroke-width="2">
+     <path d="M-50 22 L-56 -14 L-30 6 L-14 -24 L0 4 L14 -24 L30 6 L56 -14 L50 22 Z" fill="#e2b33a"/>
+     <rect x="-52" y="18" width="104" height="14" rx="3" fill="#d4a62a"/>
+     <circle cx="-56" cy="-16" r="5" fill="#fff4d0"/><circle cx="-14" cy="-26" r="5" fill="#fff4d0"/><circle cx="14" cy="-26" r="5" fill="#fff4d0"/><circle cx="56" cy="-16" r="5" fill="#fff4d0"/>
+     <path d="M0 4 V-30 M-7 -22 H7" stroke-width="4"/>
+     <circle cx="-26" cy="25" r="4" fill="#b3192f"/><circle cx="0" cy="25" r="4" fill="#2f5bb3"/><circle cx="26" cy="25" r="4" fill="#b3192f"/>
+    </g>
+   </svg>
+ <p><b>Эх сурвалж:</b> <a href="https://www.britannica.com/biography/Elizabeth-I">Britannica — Elizabeth I</a>; <a href="https://www.rmg.co.uk/stories/topics/queen-elizabeth-i">Royal Museums Greenwich — Elizabeth I</a>; <a href="https://en.wikipedia.org/wiki/Elizabeth_I">Wikipedia — Elizabeth I</a>.</p>
+ <p>Сарнай, газрын зургийг энэ хуудсанд зориулан зурав; хөрөг зургуудыг А. Мишээл сонгосон (бүгд 1559–1600 оны үеийн, нийтийн өмч). Титэмтэй Тюдорын сарнай нь Тюдорын удмын бэлгэ тэмдэг.<br>Бэлтгэсэн: А. Мишээл, 8-р анги · Octolearn London School · Сургуулийн санаачилга төсөл · 2026</p>
+</div></footer>
+
+<script>
+{
+const KLEO="kleopatra.html";
+const ev=[["1533","Гринвичийн ордонд төрөв"],["1536","Ээж Анн Болейн цаазлагдав"],["1547","Эцэг Хенри VIII нас барж, дүү Эдвард VI хаан болов"],["1553","Эгч Мэри I хатан болов"],["1554","Лондонгийн цамхагт хоригдов"],["1558","25 настайдаа хатан хаан болов"],["1559","Титэм залрав; Английн сүмийг тогтоов"],["1568","Мэри Стюарт Англид зугтан ирэв"],["1580","Фрэнсис Дрейк дэлхийг тойрон аялж ирэв"],["1587","Мэри Стюарт цаазлагдав"],["1588","Испанийн Их Армадыг ялав"],["1599","Глобус театр баригдав"],["1600","Зүүн Энэтхэгийн компани байгуулагдав"],["1603","69 насандаа нас барав; Тюдорын удам дуусав"]];
+document.getElementById('tl').innerHTML=ev.map(e=>`<li><b>${e[0]}</b><span>${e[1]}</span></li>`).join('');
+const fc=[["Орчуулагч хатан","Элизабет хэд хэдэн хэл мэддэг байсан бөгөөд 60 гарсан хойноо ч латин номыг англи хэлэнд өөрөө орчуулж байжээ."],["Мөнхийн залуу хөрөг","Хөгширсөн хойноо ч албан ёсны хөрөг зурагтаа өөрийгөө залуу, үзэсгэлэнтэй харагдуулахыг шаарддаг байв. Хөрөг зураг бол түүний хүч чадлыг харуулах хэрэгсэл байсан."],["Хортой гоо сайхан","Тэр үеийн язгууртнууд нүүрээ цагаан харагдуулахын тулд хар тугалгатай будаг түрхдэг байв. Энэ нь эрүүл мэндэд маш хортой."],["Чихэрт дурлагч","Элизабет чихэр, амттанд их дуртай байжээ. 1598 онд түүнтэй уулзсан Германы аялагч хатны шүд харласан байсныг тэмдэглэсэн."],["Виржиниа","Америкт байгуулсан анхны Английн колони, одоогийн Виржиниа мужийг «Онгон хатан» Элизабетын нэрээр нэрлэжээ."],["Шекспирийн үе","Шекспирийн олон алдартай жүжиг Элизабетын үед бичигдэж, тайзнаа тавигдсан. Театр нь хаан, ард иргэд хамтдаа үздэг зугаа байв."]];
+document.getElementById('cards').innerHTML=fc.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+const my=[["Элизабет I бол хатан хаан Элизабет II-ын эмээ","f","Домог","Элизабет I хүүхэдгүй байсан. Элизабет II түүний удам биш, харин Тюдорын удамтай алс холын төрөл байсан."],["Хэзээ ч гэрлээгүй","t","Үнэн","Олон хүн гэрлэх санал тавьсан ч тэр бүгдээс татгалзаж, өөрийгөө «Англитай гэрлэсэн» гэдэг байв."],["Уолтер Рэли нөмрөгөө шалбааг дээр дэлгэж, хатныг гаргасан","f","Домог","Энэ түүхийг анх 1662 онд, хатныг нас бараад 60 жилийн дараа бичсэн. Үнэн гэх баттай нотолгоо байхгүй."],["Хатан халзан байсан","h","Хагас үнэн","Хөгширсөн хойноо улаан хиймэл үс өмсдөг байсан нь үнэн. Харин бүрэн халзан байсан гэх баттай мэдээ алга."],["Шүд нь харласан байсан","t","Үнэн","1598 онд Германы аялагч Пауль Хенцнер хатны шүд харласан байсныг тэмдэглэсэн. Чихэр их иддэгтэй холбоотой гэж үздэг."],["Армадыг зөвхөн шуурга ялсан","h","Хагас үнэн","Англичууд галт хөлгөөр Армадыг тарааж, Гравелины тулалдаанд ялсан. Харин буцах замд нь шуурга олон хөлгийг сүйрүүлсэн."],["Элизабет үнэндээ эрэгтэй байсан («Бислийн хүү»)","f","Домог","Бага насанд нь нас барсан охиныг хүүгээр сольсон гэх энэ түүх 1900-аад оны эхэнд «Дракула»-гийн зохиолч Брэм Стокерын номоор түгсэн. Ямар ч нотолгоогүй зохиомол."],["Нүүрэндээ хортой будаг түрхдэг байсан","t","Үнэн","Тэр үеийн язгууртнуудын цагаан нүүр будаг хар тугалга агуулдаг байсан бөгөөд урт хугацаанд хэрэглэвэл хортой."]];
+document.getElementById('myth').innerHTML=my.map(m=>`<details><summary>${m[0]}</summary><div class="ans"><span class="v ${m[1]}">${m[2]}</span><p>${m[3]}</p></div></details>`).join('');
+if(KLEO){const k=document.getElementById('klink');k.innerHTML='Мөн үзээрэй: <a href="'+KLEO+'" style="color:var(--gold2)">Клеопатра VII — намтар</a>';}
+const qs=[["Элизабетын эцэг хэн бэ?",["Хенри VIII","Жеймс I","Филипп II"],0,"Тэр Хенри VIII, Анн Болейн хоёрын охин."],["Тэр хэдэн жил хаанчилсан бэ?",["21","44","63"],1,"1558-аас 1603 он хүртэл, 44 жил."],["Испанийн Их Армада хэдэн онд ялагдсан бэ?",["1558","1588","1603"],1,"1588 онд."],["Америкийн аль муж түүний хочоор нэрлэгдсэн бэ?",["Мэрилэнд","Жоржиа","Виржиниа"],2,"«Онгон хатан» хочоос Виржиниа гэж нэрлэгдсэн."],["Элизабет аль удмын сүүлчийн хаан бэ?",["Тюдор","Стюарт","Виндзор"],0,"Тюдорын удам түүгээр дуусгавар болсон."],["Элизабетын дараа хэн хаан болсон бэ?",["Мэри Стюарт","Шотландын Жеймс VI","Уолтер Рэли"],1,"Шотландын хаан Жеймс VI Английн хаан Жеймс I болсон."]];
+const qz=document.getElementById('quiz'),sc=document.getElementById('score');let pts=0,done=0;
+const render=()=>{pts=0;done=0;sc.textContent='0 / '+qs.length;
+qz.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="fb" id="fb${i}"></p></div>`).join('');};
+qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o,q=qs[i];
+const box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;done++;
+if(j===q[2]){b.classList.add('y');pts++;document.getElementById('fb'+i).textContent='Зөв! '+q[3];}
+else{b.classList.add('n');box.children[q[2]].classList.add('y');document.getElementById('fb'+i).textContent='Буруу. '+q[3];}
+sc.textContent=pts+' / '+qs.length+(done===qs.length?(pts===qs.length?' — Гайхалтай!':' — Сайн байна!'):'');});
+document.getElementById('reset').addEventListener('click',render);
+render();
+}
+</script>
+</body>
+</html>
