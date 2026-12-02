@@ -94,8 +94,8 @@ let cur=BG[0],bgImg=null,video=null,still=null,stream=null,facing='user',seg=nul
 const imgs={};BG.forEach(b=>{const i=new Image();i.src=b.src;imgs[b.k]=i;});
 $('chips').innerHTML=BG.map((b,i)=>`<button type="button" class="chip${i?'':' on'}" data-k="${b.k}"><img src="${b.src}" alt="">${b.n}</button>`).join('');
 $('credits').innerHTML=BG.map(b=>`<a href="${b.l}" target="_blank" rel="noopener">${b.t}</a> — ${b.c}`).join('; ')+'. Wikimedia Commons.';
-$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;cur=BG.find(b=>b.k===c.dataset.k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));if(!running)idle();});
-$('cos').addEventListener('click',()=>{costume=!costume;$('cos').setAttribute('aria-pressed',costume);if(!running)idle();});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;cur=BG.find(b=>b.k===c.dataset.k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));if(still)compose(ctx);else if(!running)idle();});
+$('cos').addEventListener('click',()=>{costume=!costume;$('cos').setAttribute('aria-pressed',costume);if(still)compose(ctx);else if(!running)idle();});
 const status=t=>{$('st').hidden=!t;$('stt').textContent=t||'';};
 function cover(c,img,x,y,w,h,mirror){const iw=img.videoWidth||img.naturalWidth||img.width,ih=img.videoHeight||img.naturalHeight||img.height;if(!iw)return;const s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;c.save();if(mirror){c.translate(x+w,y);c.scale(-1,1);x=0;y=0;}c.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h);c.restore();}
 function idle(){const i=imgs[cur.k];if(!i.complete){i.onload=idle;return;}cover(ctx,i,0,0,W,H);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,H);drawCostume(ctx);}
