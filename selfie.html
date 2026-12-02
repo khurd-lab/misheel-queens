@@ -190,7 +190,7 @@ const tp=new URLSearchParams(location.search).get('test');
 if(tp){const i=new Image();i.crossOrigin='anonymous';i.src=tp;i.onload=async()=>{still=i;$('start').hidden=true;await startAI();grab();
  if(seg){await seg.setOptions({runningMode:'IMAGE'});const r=seg.segment(src);const m=r.confidenceMasks[0];msk.width=m.width;msk.height=m.height;mdata=mctx.createImageData(m.width,m.height);const f2=m.getAsFloat32Array(),d=mdata.data;for(let a=0,j=3;a<f2.length;a++,j+=4)d[j]=f2[a]<.3?0:f2[a]>.7?255:(f2[a]-.3)*637;mctx.putImageData(mdata,0,0);}
  compose(ctx);window._testDone=mode;};}
-else idle();
+else{idle();if(new URLSearchParams(location.search).get('open')==='1'){$('stage').scrollIntoView({block:'center'});startCam();}}
 </script>
 <script>
 {

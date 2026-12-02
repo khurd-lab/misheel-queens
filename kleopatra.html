@@ -67,12 +67,14 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 #score{font-family:Forum,serif;font-size:24px;color:var(--gold)}
 #reset{font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--gold);color:#17203a;font-weight:700;cursor:pointer}
 .gift{text-align:center;padding:40px 16px 56px;background:radial-gradient(circle at 50% 30%,#3b2f17,#14110f 70%);color:#fff}
-.gift .box{font-size:72px;line-height:1;display:inline-block;transition:transform .6s}
-.gift h2{color:#f0c75e!important;margin:12px 0 6px}.gift p{margin:0 auto 18px;color:#efe8de;max-width:34ch}
-.gift a{display:inline-block;text-decoration:none;font:700 19px Inter,Arial,sans-serif;color:#14110f;background:linear-gradient(135deg,#f0c75e,#d4a62a);padding:16px 26px;border-radius:16px;border:2px solid #fff3c9;min-height:52px}
-.gift .rv{opacity:0;transform:translateY(16px);transition:opacity .8s .5s,transform .8s .5s}
-.gift.open .rv{opacity:1;transform:none}.gift.open .box{transform:scale(1.15) rotate(-8deg)}
-@media(prefers-reduced-motion:reduce){.gift .rv,.gift .box{transition:none}}
+.gift h2{color:#f0c75e!important;margin:0 0 6px}.gift p{margin:0 auto 14px;color:#efe8de;max-width:34ch}
+.gbox{font-size:96px;line-height:1;background:none;border:0;cursor:pointer;padding:10px 20px;border-radius:24px;display:inline-block}
+.gbox span{display:block;font:700 17px Inter,Arial,sans-serif;color:#14110f;background:linear-gradient(135deg,#f0c75e,#d4a62a);border-radius:999px;padding:8px 18px;margin-top:10px}
+.gbox:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.gbox{animation:wob 1.6s ease-in-out infinite}@keyframes wob{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg) scale(1.05)}80%{transform:rotate(8deg) scale(1.05)}90%{transform:rotate(-5deg)}}
+.gbox.pop{animation:pop .7s ease-out forwards}@keyframes pop{40%{transform:scale(1.35) rotate(-10deg)}100%{transform:scale(0);opacity:0}}}
+#cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
+.gmsg{font:700 22px "Cormorant Garamond",Georgia,serif;color:#f0c75e;min-height:30px}
 .src{font-size:14px;color:var(--mut)}.src a{color:var(--gold2)}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:22px}
 .vs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center}
@@ -321,13 +323,29 @@ footer{border-top:1px solid var(--line)}
  <p><span id="score">0 / 6</span> &nbsp; <button id="reset" type="button">Дахин эхлэх</button></p>
 </div></section>
 
-<section class="gift" id="beleg" aria-live="polite">
- <div class="box" aria-hidden="true">🎁</div>
+<section class="gift" id="beleg">
  <h2>Чи бүгдийг уншиж дууслаа!</h2>
- <p class="rv">Шагнал болгож нууц бэлэг нээгдлээ: өөрийгөө Клеопатрагийн Египетэд «зургаа авхуулаарай».</p>
- <a class="rv" href="selfie.html?p=giza">📸 Цаг хугацааны селфи</a>
+ <p>Шагнал болгож нууц бэлэг хүлээж байна. Бэлгээ дарж нээгээрэй 👇</p>
+ <button class="gbox" id="gbox" type="button" aria-label="Бэлгийг нээх">🎁<span>Дарж нээ!</span></button>
+ <div class="gmsg" id="gmsg" aria-live="polite"></div>
 </section>
-<script>{const g=document.getElementById('beleg');if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){g.classList.add('open');o.disconnect();}})},{threshold:.5}).observe(g);}else g.classList.add('open');}</script>
+<canvas id="cf" aria-hidden="true"></canvas>
+<script>{
+const box=document.getElementById('gbox'),cv=document.getElementById('cf'),c=cv.getContext('2d'),msg=document.getElementById('gmsg');
+const go=()=>{location.href='selfie.html?p=giza&open=1';};
+box.addEventListener('click',()=>{
+ if(box.disabled)return;box.disabled=true;box.classList.add('pop');msg.textContent='🎉 Баяр хүргэе! Одоо өөрийгөө Клеопатрагийн Египетэд «зургаа авхуулаарай»…';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(go,1200);return;}
+ const dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;c.scale(dpr,dpr);
+ const r=box.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;
+ const col=['#f0c75e','#d4a62a','#b3192f','#2f5bb3','#18a0a0','#ffffff','#5fd39c','#ff6b81'];
+ const P=[];for(let i=0;i<220;i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.4,v=7+Math.random()*12;P.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*7,h:9+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[i%col.length]});}
+ for(let i=0;i<120;i++){P.push({x:Math.random()*innerWidth,y:-20-Math.random()*300,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,w:6+Math.random()*6,h:9+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:col[i%col.length]});}
+ const t0=performance.now();
+ (function f(t){c.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(1,Math.cos(p.r*2));c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore();}
+  if(t-t0<2600)requestAnimationFrame(f);else go();})(t0);
+});
+}</script>
 
 <footer class="band"><div class="wrap src">
  <p>Мөн үзээрэй: <a href="elizabeth.html">Элизабет I — намтар</a></p>
