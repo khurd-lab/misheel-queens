@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цаг хугацааны селфи</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14110f;color:#fff;font:16px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+.qs{position:sticky;top:0;z-index:50;display:flex;gap:6px;padding:8px 10px;background:#14110f;border-bottom:3px solid #d4a62a}
+.qs a{flex:1;text-align:center;text-decoration:none;font:700 14px/1.2 Inter,Arial,sans-serif;padding:11px 6px;border-radius:10px;color:#fff;border:2px solid #555;min-height:44px;display:flex;align-items:center;justify-content:center}
+.qs a.on{background:#d4a62a;color:#14110f;border-color:#d4a62a}.qs a.h{flex:0 0 48px;font-size:18px}
+main{max-width:520px;margin:0 auto;padding:14px 12px 40px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1.1;text-align:center;margin:6px 0 4px}
+.s{text-align:center;color:#d9d2c8;font-size:15px;margin:0 0 12px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.chip{font:700 14px Inter,Arial,sans-serif;color:#fff;background:#2a241f;border:2px solid #4a4038;border-radius:12px;padding:10px 8px;cursor:pointer;min-height:48px;text-align:left;display:flex;gap:8px;align-items:center}
+.chip img{width:34px;height:44px;object-fit:cover;border-radius:6px;flex:none}
+.chip.on{border-color:#d4a62a;background:#3b2f17}
+.stage{position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#000;border:3px solid #d4a62a}
+.stage canvas{width:100%;height:100%;display:block}
+.guide{position:absolute;left:50%;top:40%;width:44%;height:36%;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.75);border-radius:50%;pointer-events:none}
+.guide span{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:999px}
+.st{position:absolute;top:10px;left:10px;right:10px;text-align:center;font-size:13px;font-weight:700}
+.st b{background:rgba(0,0,0,.65);padding:5px 12px;border-radius:999px;display:inline-block}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(10,8,7,.55);padding:20px;text-align:center}
+.btn{font:700 17px Inter,Arial,sans-serif;border:0;border-radius:14px;background:#d4a62a;color:#14110f;padding:14px 22px;cursor:pointer;min-height:52px}
+.btn.o{background:none;border:2px solid #d4a62a;color:#fff}
+.ctl{display:flex;align-items:center;justify-content:center;gap:26px;margin:14px 0 6px}
+.shut{width:76px;height:76px;border-radius:50%;border:6px solid #fff;background:#d4a62a;cursor:pointer}
+.sm{width:52px;height:52px;border-radius:50%;border:2px solid #d4a62a;background:none;color:#fff;font-size:20px;cursor:pointer}
+.sm[aria-pressed=true]{background:#d4a62a;color:#14110f}
+.res{position:fixed;inset:0;z-index:90;background:rgba(10,8,7,.97);display:none;overflow:auto;padding:16px}
+.res.on{display:block}
+.res .in{max-width:480px;margin:0 auto}
+.res img{width:100%;border-radius:8px;border:8px solid #fff;transform:rotate(-1.5deg);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.res .btn{display:block;width:100%;margin-top:12px;text-align:center;text-decoration:none}
+.hint{font-size:13px;color:#bdb3a8;margin-top:10px;text-align:center}
+.note{font-size:13px;color:#a89f94;margin-top:16px}
+.note a{color:#f0c75e}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav class="qs" aria-label="Хуудас сонгох"><a class="h" href="./" aria-label="Нүүр хуудас">🏠</a><a href="kleopatra.html">Клеопатра VII</a><a href="elizabeth.html">Элизабет I</a></nav>
+<main>
+<h1>📸 Цаг хугацааны селфи</h1>
+<p class="s">Газраа сонгоод, нүүрээ дугуй хүрээнд тааруулж зургаа аваарай.</p>
+<div class="chips" id="chips"></div>
+<div class="stage" id="stage">
+ <canvas id="cv" width="900" height="1200" aria-label="Камерын харагдац"></canvas>
+ <div class="guide" id="guide" hidden><span>Нүүрээ энд тааруулна уу</span></div>
+ <div class="st" id="st" hidden><b id="stt"></b></div>
+ <div class="start" id="start">
+  <button class="btn" id="go" type="button">📷 Камер асаах</button>
+  <label class="btn o" for="file">🖼 Эсвэл зураг сонгох</label>
+  <input type="file" id="file" accept="image/*" capture="user" hidden>
+  <div class="hint" id="err"></div>
+ </div>
+</div>
+<div class="ctl">
+ <button class="sm" id="cos" type="button" aria-pressed="true" aria-label="Титэм, хүзүүвч асаах/унтраах" title="Гоёл">👑</button>
+ <button class="shut" id="shot" type="button" aria-label="Зураг авах"></button>
+ <button class="sm" id="flip" type="button" aria-label="Камер солих" title="Камер солих">⇄</button>
+</div>
+<p class="note">🔒 Таны зураг зөвхөн энэ утсанд үлдэнэ. Хаашаа ч илгээгдэхгүй, хадгалагдахгүй.<br>
+Камер нээгдэхгүй бол QR-ийг утасны энгийн камераар уншуулж, Chrome эсвэл Safari-аар нээнэ үү.<br><br>
+Ар талын зураг: <span id="credits"></span></p>
+</main>
+<div class="res" id="res" role="dialog" aria-modal="true" aria-label="Авсан зураг">
+ <div class="in">
+  <img id="out" alt="Авсан селфи">
+  <a class="btn" id="save" download="tsag-hugatsaany-selfie.jpg">⬇ Утсандаа хадгалах</a>
+  <button class="btn o" id="share" type="button" hidden>↗ Хуваалцах</button>
+  <button class="btn o" id="again" type="button">↺ Дахин авах</button>
+  <p class="hint">iPhone дээр: зурган дээр удаан дараад «Зураг хадгалах»-ыг сонгоно.</p>
+ </div>
+</div>
+<script type="module">
+const BG=[
+ {k:'tower',n:'🏰 Лондонгийн цамхаг',src:'bg/tower.jpg',t:'Лондонгийн цамхаг',d:'Элизабет 1554 онд энд хоригдож байжээ',c:'Bob Collowan, CC BY-SA 3.0',l:'https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg',cos:'uk'},
+ {k:'bridge',n:'🌉 Тауэр гүүр',src:'bg/bridge.jpg',t:'Лондон, Тауэр гүүр',d:'Элизабетын хот өнөөдөр',c:'Colin, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:Tower_Bridge_from_Shad_Thames.jpg',cos:'uk'},
+ {k:'giza',n:'🏜 Гизагийн пирамид',src:'bg/giza.jpg',t:'Гизагийн пирамидууд',d:'Клеопатрагаас ч 2500 жилийн өмнө баригдсан',c:'Ricardo Liberato, CC BY 2.5',l:'https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids_-_Cropped_Version.jpg',cos:'eg'},
+ {k:'sphinx',n:'🦁 Их Сфинкс',src:'bg/sphinx.jpg',t:'Их Сфинкс ба Хеопсын пирамид',d:'Клеопатрагийн өвөг дээдсийн Египет',c:'kallerna, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg',cos:'eg'}];
+const W=900,H=1200,OV={x:W*.5,y:H*.40,rx:W*.22,ry:H*.18};
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const src=document.createElement('canvas');src.width=480;src.height=640;const sctx=src.getContext('2d',{willReadFrequently:true});
+const msk=document.createElement('canvas');const mctx=msk.getContext('2d');
+const per=document.createElement('canvas');per.width=W;per.height=H;const pctx=per.getContext('2d');
+let cur=BG[0],bgImg=null,video=null,still=null,stream=null,facing='user',seg=null,mode='',costume=true,running=false,slow=0,frames=0;
+const imgs={};BG.forEach(b=>{const i=new Image();i.src=b.src;imgs[b.k]=i;});
+$('chips').innerHTML=BG.map((b,i)=>`<button type="button" class="chip${i?'':' on'}" data-k="${b.k}"><img src="${b.src}" alt="">${b.n}</button>`).join('');
+$('credits').innerHTML=BG.map(b=>`<a href="${b.l}" target="_blank" rel="noopener">${b.t}</a> — ${b.c}`).join('; ')+'. Wikimedia Commons.';
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;cur=BG.find(b=>b.k===c.dataset.k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));if(!running)idle();});
+$('cos').addEventListener('click',()=>{costume=!costume;$('cos').setAttribute('aria-pressed',costume);if(!running)idle();});
+const status=t=>{$('st').hidden=!t;$('stt').textContent=t||'';};
+function cover(c,img,x,y,w,h,mirror){const iw=img.videoWidth||img.naturalWidth||img.width,ih=img.videoHeight||img.naturalHeight||img.height;if(!iw)return;const s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;c.save();if(mirror){c.translate(x+w,y);c.scale(-1,1);x=0;y=0;}c.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h);c.restore();}
+function idle(){const i=imgs[cur.k];if(!i.complete){i.onload=idle;return;}cover(ctx,i,0,0,W,H);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,H);drawCostume(ctx);}
+// ---- costumes ----
+function crown(c){const cx=OV.x,top=OV.y-OV.ry,w=OV.rx*2.05,h=w*.5,y=top-h*.62;c.save();c.translate(cx,y);c.lineJoin='round';
+ c.fillStyle='#e2b33a';c.strokeStyle='#7a5508';c.lineWidth=5;c.beginPath();c.moveTo(-w/2,h*.85);c.lineTo(-w*.55,h*.05);c.lineTo(-w*.27,h*.45);c.lineTo(-w*.13,-h*.1);c.lineTo(0,h*.4);c.lineTo(w*.13,-h*.1);c.lineTo(w*.27,h*.45);c.lineTo(w*.55,h*.05);c.lineTo(w/2,h*.85);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#d4a62a';c.fillRect(-w*.52,h*.78,w*1.04,h*.22);c.strokeRect(-w*.52,h*.78,w*1.04,h*.22);
+ [[-.55,.03],[-.13,-.12],[.13,-.12],[.55,.03]].forEach(([a,b])=>{c.fillStyle='#fff4d0';c.beginPath();c.arc(w*a,h*b,w*.035,0,7);c.fill();c.stroke();});
+ [[-.3,'#b3192f'],[0,'#2f5bb3'],[.3,'#b3192f']].forEach(([a,col])=>{c.fillStyle=col;c.beginPath();c.arc(w*a,h*.89,w*.04,0,7);c.fill();});c.restore();}
+function ruff(c){const cx=OV.x,y=OV.y+OV.ry*1.18,rx=OV.rx*1.55,ry=OV.ry*.42,n=18;c.save();c.fillStyle='#fffdf6';c.strokeStyle='#cfc4a8';c.lineWidth=3;
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2;c.beginPath();c.ellipse(cx+Math.cos(a)*rx,y+Math.sin(a)*ry,rx*.24,ry*.55,a,0,7);c.fill();c.stroke();}c.restore();}
+function nemes(c){const cx=OV.x,top=OV.y-OV.ry*1.12,w=OV.rx;c.save();c.translate(cx,0);
+ const g=c.createLinearGradient(0,top,0,OV.y+OV.ry*1.4);g.addColorStop(0,'#2f5bb3');g.addColorStop(1,'#1d3d86');c.fillStyle=g;c.strokeStyle='#e2b33a';c.lineWidth=6;
+ c.beginPath();c.moveTo(-w*1.05,OV.y-OV.ry*.15);c.quadraticCurveTo(-w*1.1,top-OV.ry*.15,0,top-OV.ry*.25);c.quadraticCurveTo(w*1.1,top-OV.ry*.15,w*1.05,OV.y-OV.ry*.15);
+ c.lineTo(w*1.18,OV.y+OV.ry*1.25);c.lineTo(w*.9,OV.y+OV.ry*1.25);c.lineTo(w*.86,OV.y-OV.ry*.1);c.quadraticCurveTo(0,top+OV.ry*.12,-w*.86,OV.y-OV.ry*.1);c.lineTo(-w*.9,OV.y+OV.ry*1.25);c.lineTo(-w*1.18,OV.y+OV.ry*1.25);c.closePath();c.fill();c.stroke();
+ for(let k=1;k<5;k++){const yy=OV.y+OV.ry*(-.05+k*.28);c.beginPath();c.moveTo(-w*1.12,yy);c.lineTo(-w*.93,yy);c.moveTo(w*.93,yy);c.lineTo(w*1.12,yy);c.stroke();}
+ c.fillStyle='#e2b33a';c.beginPath();c.moveTo(0,top-OV.ry*.42);c.quadraticCurveTo(w*.12,top-OV.ry*.2,0,top+OV.ry*.02);c.quadraticCurveTo(-w*.12,top-OV.ry*.2,0,top-OV.ry*.42);c.fill();c.restore();}
+function usekh(c){const cx=OV.x,y=OV.y+OV.ry*1.12,rx=OV.rx*1.7;c.save();const cols=['#e2b33a','#2f5bb3','#b3192f','#e2b33a','#18a0a0'];
+ cols.forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=OV.ry*.12;c.beginPath();c.ellipse(cx,y,rx*(.62+i*.1),OV.ry*(.32+i*.1),0,.15,Math.PI-.15);c.stroke();});c.restore();}
+function drawCostume(c){if(!costume)return;if(cur.cos==='uk'){ruff(c);crown(c);}else{usekh(c);nemes(c);}}
+// ---- capture source -> src canvas (3:4, mirrored for selfie) ----
+function grab(){const s=video||still;if(!s)return false;cover(sctx,s,0,0,src.width,src.height,video&&facing==='user');return true;}
+// ---- AI segmenter ----
+async function loadSeg(){try{
+  const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  const m=await Promise.race([import(V+'/vision_bundle.mjs'),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),15000))]);
+  const fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+  const opt=d=>({baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite',delegate:d},runningMode:'VIDEO',outputCategoryMask:false,outputConfidenceMasks:true});
+  try{seg=await m.ImageSegmenter.createFromOptions(fs,opt('GPU'));}catch(e){seg=await m.ImageSegmenter.createFromOptions(fs,opt('CPU'));}
+  return true;}catch(e){console.warn('segmenter',e);seg=null;return false;}}
+let lastTs=0,mdata=null;
+function aiFrame(){const t0=performance.now();let ts=Math.max(lastTs+1,Math.round(t0));lastTs=ts;
+ seg.segmentForVideo(src,ts,r=>{const m=r.confidenceMasks&&r.confidenceMasks[0];if(!m)return;const w=m.width,h=m.height,f=m.getAsFloat32Array();
+  if(msk.width!==w||msk.height!==h){msk.width=w;msk.height=h;mdata=mctx.createImageData(w,h);}
+  const d=mdata.data;for(let i=0,j=3;i<f.length;i++,j+=4){const v=f[i];d[j]=v<.3?0:v>.7?255:(v-.3)*637;}mctx.putImageData(mdata,0,0);});
+ const dt=performance.now()-t0;frames++;if(frames>15&&dt>140)slow++;else slow=Math.max(0,slow-1);if(slow>12){mode='frame';status('🖼 Хүрээний горим (утас удаан байна)');}}
+function compose(c){
+ const bg=imgs[cur.k];cover(c,bg,0,0,W,H);
+ if(mode==='ai'&&msk.width){pctx.globalCompositeOperation='source-over';pctx.clearRect(0,0,W,H);pctx.drawImage(src,0,0,W,H);pctx.globalCompositeOperation='destination-in';pctx.filter='blur(3px)';pctx.drawImage(msk,0,0,W,H);pctx.filter='none';pctx.globalCompositeOperation='source-over';c.drawImage(per,0,0);}
+ else{// хүрээний горим: камерын зургийг нуман цонхонд
+  const x=W*.12,y=H*.1,w=W*.76,h=H*.74,r=w/2;c.save();c.beginPath();c.moveTo(x,y+r);c.arc(x+r,y+r,r,Math.PI,0);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();c.clip();c.drawImage(src,0,0,src.width,src.height,x-W*.0,y-H*.02,w,w*4/3);c.restore();
+  c.save();c.strokeStyle='#d4a62a';c.lineWidth=14;c.beginPath();c.moveTo(x,y+r);c.arc(x+r,y+r,r,Math.PI,0);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();c.stroke();c.restore();}
+ drawCostume(c);}
+function loop(){if(!running)return;if(grab()){if(mode==='ai'&&seg&&video)aiFrame();compose(ctx);}requestAnimationFrame(loop);}
+async function startAI(){status('✨ Хиймэл оюун ачаалж байна…');const ok=await loadSeg();if(ok){mode='ai';status('✨ Ар тал солигдлоо');setTimeout(()=>status(''),2500);}else{mode='frame';status('🖼 Хүрээний горим');setTimeout(()=>status(''),3000);}}
+async function startCam(){$('err').textContent='';
+ try{stream&&stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:960},height:{ideal:1280}},audio:false});}
+ catch(e){$('err').textContent='Камер нээгдсэнгүй. Доорх «Зураг сонгох» товчийг ашиглаарай, эсвэл Chrome/Safari-аар нээнэ үү.';return;}
+ video=document.createElement('video');video.playsInline=true;video.muted=true;video.srcObject=stream;await video.play();still=null;
+ $('start').hidden=true;$('guide').hidden=false;running=true;if(!mode){mode='frame';startAI();}loop();}
+$('go').addEventListener('click',startCam);
+$('flip').addEventListener('click',()=>{if(!video)return;facing=facing==='user'?'environment':'user';startCam();});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.src=URL.createObjectURL(f);await i.decode();still=i;video=null;
+ running=false;$('start').hidden=true;$('guide').hidden=true;if(!seg){status('✨ Хиймэл оюун ачаалж байна…');await loadSeg();}
+ grab();if(seg){seg.setOptions({runningMode:'IMAGE'}).then(()=>{const r=seg.segment(src);const m=r.confidenceMasks[0];msk.width=m.width;msk.height=m.height;mdata=mctx.createImageData(m.width,m.height);const f2=m.getAsFloat32Array(),d=mdata.data;for(let i2=0,j=3;i2<f2.length;i2++,j+=4)d[j]=f2[i2]<.3?0:f2[i2]>.7?255:(f2[i2]-.3)*637;mctx.putImageData(mdata,0,0);mode='ai';compose(ctx);status('');snap();seg.setOptions({runningMode:'VIDEO'});});}
+ else{mode='frame';compose(ctx);status('');snap();}});
+function snap(){const o=document.createElement('canvas');o.width=W;o.height=H+150;const c=o.getContext('2d');
+ if(video)grab();compose(c);c.fillStyle='#14110f';c.fillRect(0,H,W,150);c.fillStyle='#d4a62a';c.fillRect(0,H,W,6);
+ c.fillStyle='#f0c75e';c.font='700 40px Georgia,serif';c.fillText(cur.t,36,H+60);c.fillStyle='#efe8de';c.font='26px Inter,Arial,sans-serif';c.fillText(cur.d,36,H+100);
+ c.fillStyle='#8f857a';c.font='17px Inter,Arial,sans-serif';c.fillText('Фото: '+cur.c+' · «Хоёр агуу хатан» — А. Мишээл',36,H+134);
+ o.toBlob(b=>{const u=URL.createObjectURL(b);$('out').src=u;$('save').href=u;window._blob=b;
+  $('share').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'selfie.jpg',{type:'image/jpeg'})]}));$('res').classList.add('on');},'image/jpeg',.9);}
+$('shot').addEventListener('click',()=>{if(!video&&!still){startCam();return;}snap();});
+$('again').addEventListener('click',()=>{$('res').classList.remove('on');if(!video){$('start').hidden=false;idle();}});
+$('share').addEventListener('click',async()=>{try{await navigator.share({files:[new File([window._blob],'selfie.jpg',{type:'image/jpeg'})],title:'Цаг хугацааны селфи'});}catch(e){}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('res').classList.remove('on');});
+// туршилт: ?test=зураг — камергүйгээр шалгах
+const tp=new URLSearchParams(location.search).get('test');
+if(tp){const i=new Image();i.crossOrigin='anonymous';i.src=tp;i.onload=async()=>{still=i;$('start').hidden=true;await startAI();grab();
+ if(seg){await seg.setOptions({runningMode:'IMAGE'});const r=seg.segment(src);const m=r.confidenceMasks[0];msk.width=m.width;msk.height=m.height;mdata=mctx.createImageData(m.width,m.height);const f2=m.getAsFloat32Array(),d=mdata.data;for(let a=0,j=3;a<f2.length;a++,j+=4)d[j]=f2[a]<.3?0:f2[a]>.7?255:(f2[a]-.3)*637;mctx.putImageData(mdata,0,0);}
+ compose(ctx);window._testDone=mode;};}
+else idle();
+</script>
+</body>
+</html>
