@@ -50,60 +50,8 @@ small.f{display:block;text-align:center;margin-top:30px;color:#a89f94;font-size:
  <a class="k" href="kleopatra.html"><img src="img/bodit.jpg" alt="" style="object-position:20% 0"><div><b>Клеопатра VII</b><span>Египетийн сүүлчийн хатан хаан, МЭӨ 69–30</span><br><em>Унших →</em></div></a>
  <a class="e" href="elizabeth.html"><img src="img/titem.jpg" alt=""><div><b>Элизабет I</b><span>Английн «Алтан үе»-ийн хатан хаан, 1533–1603</span><br><em>Унших →</em></div></a>
 </div>
-<a class="selfie" href="selfie.html">📸 Цаг хугацааны селфи<span>Өөрийгөө Лондон эсвэл Египетэд зургаа авхуулаарай!</span></a>
-<div class="jump"><a href="#test">🎭 Чи аль хатан бэ?</a><a href="#tm">⏳ Цаг хугацааны машин</a></div>
 
-<h2 id="test">🎭 Чи аль хатан бэ?</h2>
-<p class="s">5 асуултад хариулаад, аль хатантай илүү төстэйгээ мэдээрэй.</p>
-<div class="panel"><div id="qz"></div><button class="btn" id="go" type="button" disabled>Хариуг харах</button>
-<div id="res" aria-live="polite"></div></div>
-
-<h2 id="tm">⏳ Цаг хугацааны машин</h2>
-<p class="s">Гулсуурыг чирж, 4500 жилийн түүхээр аялаарай.</p>
-<div class="panel">
- <div class="yr" id="yr">2026</div>
- <div class="age" id="age"></div>
- <div class="trk" id="trk" aria-hidden="true"></div>
- <input type="range" id="rng" min="-2600" max="2026" step="1" value="2026" aria-label="Он сонгох">
- <div class="lg"><span style="--c:#5b8cff">Клеопатра</span><span style="--c:#ff6b81">Элизабет</span><span style="--c:#5fd39c">Монгол</span><span style="--c:#8a7f74">Дэлхий</span></div>
- <div class="evc" id="evc" aria-live="polite"></div>
- <div class="nv"><button type="button" id="pv">◀ Өмнөх үйл явдал</button><button type="button" id="nx">Дараах ▶</button></div>
-</div>
 <small class="f">Бэлтгэсэн: А. Мишээл · 8-р анги<br>Octolearn London School</small>
 
-<script>
-{
-const QS=[
- ["Найзуудтайгаа төсөл хийхэд чи…",["Бүгдийг нэгтгэж, хамтдаа гоё санаа гаргана","Сайн төлөвлөөд, хариуцлагаа өөрөө үүрнэ"]],
- ["Хүнд асуудал тулгарвал…",["Зоригтой, шууд алхам хийнэ","Яарахгүй, сайн бодож байж шийднэ"]],
- ["Чамд аль нь илүү таалагддаг вэ?",["Хүмүүсийг гайхшруулах сүр жавхлантай гарч ирэх","Ном унших, хөгжим тоглох, шинэ хэл сурах"]],
- ["Аялах уу, гэртээ үлдэх үү?",["Өөр орны хүмүүстэй уулзаж, шинэ найз олно","Гэртээ байж, өөрийнхөө ажлыг сайн хийнэ"]],
- ["Хэн нэгний нууцыг мэдчихвэл…",["Хэрэгтэй үед нь ухаалаг ашиглана","«Харж байна, гэвч дуугүй» — хадгална"]]];
-const R={c:{bg:"#173a8c",img:"img/bodit.jpg",pos:"20% 0",t:"Чи бол Клеопатра шиг!",d:"Чи зоригтой, хүмүүстэй амархан найзалдаг, гайхшруулах дуртай. Клеопатра ч олон хэлээр ярьж, Ромын хамгийн хүчирхэг хоёр хүнтэй холбоотон болж, алтан хөлгөөр сүр жавхлантай очдог байсан.",l:"kleopatra.html",n:"Клеопатрагийн тухай унших →"},
- e:{bg:"#7d1428",img:"img/titem.jpg",pos:"50% 0",t:"Чи бол Элизабет шиг!",d:"Чи тайван, болгоомжтой, бие даасан. Элизабет ч яарахгүй, сайн бодож шийддэг, номонд дуртай байв. Тэр амьдралдаа нэг ч удаа Англиас гараагүй ч дэлхийн хамгийн хүчирхэг флотыг ялсан.",l:"elizabeth.html",n:"Элизабетын тухай унших →"}};
-const qz=document.getElementById('qz'),go=document.getElementById('go'),res=document.getElementById('res');const ans=[];
-qz.innerHTML=QS.map((q,i)=>`<div class="qq"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div>`).join('');
-qz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.q;ans[i]=+b.dataset.o;
- b.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));go.disabled=ans.filter(x=>x!==undefined).length<QS.length;res.style.display='none';});
-go.addEventListener('click',()=>{const c=ans.filter(x=>x===0).length;const r=R[c>=3?'c':'e'];
- res.style.display='block';res.style.background=r.bg;
- res.innerHTML=`<img src="${r.img}" alt="" style="object-position:${r.pos}"><h3>${r.t}</h3><p>${r.d}</p><a href="${r.l}">${r.n}</a>`;
- res.scrollIntoView({behavior:'smooth',block:'nearest'});});
-
-const EV=[[-2560,"Египетэд Их пирамид баригдав","w"],[-1345,"Нефертити хатан Египетийг захирч байв","w"],[-776,"Грекд анхны Олимпийн наадам болов","w"],[-331,"Их Александр Александриа хотыг байгуулав","w"],[-209,"Модун шаньюй Хүннү гүрнийг байгуулав","m"],[-69,"Клеопатра Александриа хотод төрөв","c"],[-51,"18 настай Клеопатра хатан хаан болов","c"],[-48,"Клеопатра Юлий Цезарьтай уулзав","c"],[-44,"Цезарь Ромд алагдав","c"],[-41,"Клеопатра Марк Антонитой уулзав","c"],[-31,"Акциумын далайн тулалдаан","c"],[-30,"Клеопатра нас барж, Египет Ромын муж болов","c"],[1206,"Чингис хаан Их Монгол Улсыг байгуулав","m"],[1492,"Колумб Америк тивд хүрэв","w"],[1533,"Элизабет Лондонд төрөв","e"],[1554,"Элизабет Лондонгийн цамхагт хоригдов","e"],[1558,"25 настай Элизабет хатан хаан болов","e"],[1564,"Уильям Шекспир төрөв","w"],[1588,"Испанийн Их Армада ялагдав","e"],[1599,"Лондонд Глобус театр баригдав","e"],[1603,"Элизабет нас барав, Тюдорын удам дуусав","e"],[1911,"Монгол Улс тусгаар тогтнолоо сэргээн тунхаглав","m"],[1969,"Хүн анх Сар дээр буув","w"],[2026,"Өнөөдөр: Мишээл энэ төслийг хийв","m"]];
-const MIN=-2600,MAX=2026,rng=document.getElementById('rng'),yr=document.getElementById('yr'),age=document.getElementById('age'),evc=document.getElementById('evc');
-const lab=y=>y<=0?'МЭӨ '+(-y):y+' он';
-document.getElementById('trk').innerHTML=EV.map(e=>`<i class="${e[2]}" style="left:${(e[0]-MIN)/(MAX-MIN)*100}%"></i>`).join('');
-const upd=()=>{const y=+rng.value;yr.textContent=y<=0?'МЭӨ '+(-y):String(y);
- let a='';if(y>=-69&&y<=-30)a='👑 Клеопатра '+(y+69)+' настай';else if(y>=1533&&y<=1603)a='👑 Элизабет '+(y-1533)+' настай';age.textContent=a;
- let cur=null;for(const e of EV){if(e[0]<=y)cur=e;}
- if(!cur){evc.innerHTML='<b>'+lab(y)+'</b><span>Их пирамид баригдахаас ч өмнөх үе.</span>';return;}
- const diff=y-cur[0];evc.innerHTML='<b>'+lab(cur[0])+(diff>0?' · '+diff+' жилийн өмнө':'')+'</b><span>'+cur[1]+'</span>';};
-rng.addEventListener('input',upd);
-const jump=d=>{const y=+rng.value;let t=null;if(d>0){for(const e of EV){if(e[0]>y){t=e[0];break;}}}else{for(let i=EV.length-1;i>=0;i--){if(EV[i][0]<y){t=EV[i][0];break;}}}if(t!==null){rng.value=t;upd();}};
-document.getElementById('nx').addEventListener('click',()=>jump(1));document.getElementById('pv').addEventListener('click',()=>jump(-1));
-rng.value=-2560;upd();
-}
-</script>
 </body>
 </html>

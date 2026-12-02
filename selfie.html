@@ -40,6 +40,18 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1.1
 .note{font-size:13px;color:#a89f94;margin-top:16px}
 .note a{color:#f0c75e}
 [hidden]{display:none!important}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:#f0c75e;text-align:center;margin:36px 0 4px}
+.panel{margin-top:8px;background:#1e1a17;border:2px solid #3a322b;border-radius:18px;padding:18px}
+.qq p{font-weight:700;margin:0 0 10px}.qq{margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:15px;color:#fff;background:#2a241f;border:2px solid #4a4038;border-radius:12px;padding:12px 14px;margin:0 0 8px;cursor:pointer;min-height:44px}
+.opt.sel{border-color:#d4a62a;background:#3b2f17}
+.btn{display:block;width:100%;font:700 16px Inter,Arial,sans-serif;border:0;border-radius:12px;background:#d4a62a;color:#14110f;padding:14px;cursor:pointer;min-height:48px}
+.btn:disabled{opacity:.45;cursor:default}
+#qres{display:none;text-align:center;border-radius:18px;padding:20px;margin-top:14px;border:3px solid #d4a62a}
+#qres img{width:130px;height:160px;object-fit:cover;border-radius:12px;border:3px solid #d4a62a}
+#qres h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:10px 0 6px}
+#qres p{margin:0 0 12px;color:#f3ece2}
+#qres a{color:#f0c75e;font-weight:700}
 button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
@@ -65,6 +77,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <button class="shut" id="shot" type="button" aria-label="Зураг авах"></button>
  <button class="sm" id="flip" type="button" aria-label="Камер солих" title="Камер солих">⇄</button>
 </div>
+
+<h2 id="test">🎭 Чи аль хатан бэ?</h2>
+<p class="s">5 асуултад хариулаад, аль хатантай илүү төстэйгээ мэдээрэй.</p>
+<div class="panel"><div id="qz"></div><button class="btn" id="qgo" type="button" disabled>Хариуг харах</button>
+<div id="qres" aria-live="polite"></div></div>
 <p class="note">🔒 Таны зураг зөвхөн энэ утсанд үлдэнэ. Хаашаа ч илгээгдэхгүй, хадгалагдахгүй.<br>
 Камер нээгдэхгүй бол QR-ийг утасны энгийн камераар уншуулж, Chrome эсвэл Safari-аар нээнэ үү.<br><br>
 Ар талын зураг: <span id="credits"></span></p>
@@ -90,9 +107,9 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 const src=document.createElement('canvas');src.width=480;src.height=640;const sctx=src.getContext('2d',{willReadFrequently:true});
 const msk=document.createElement('canvas');const mctx=msk.getContext('2d');
 const per=document.createElement('canvas');per.width=W;per.height=H;const pctx=per.getContext('2d');
-let cur=BG[0],bgImg=null,video=null,still=null,stream=null,facing='user',seg=null,mode='',costume=false,running=false,slow=0,frames=0;
+let cur=BG.find(b=>b.k===new URLSearchParams(location.search).get("p"))||BG[0],bgImg=null,video=null,still=null,stream=null,facing='user',seg=null,mode='',costume=false,running=false,slow=0,frames=0;
 const imgs={};BG.forEach(b=>{const i=new Image();i.src=b.src;imgs[b.k]=i;});
-$('chips').innerHTML=BG.map((b,i)=>`<button type="button" class="chip${i?'':' on'}" data-k="${b.k}"><img src="${b.src}" alt="">${b.n}</button>`).join('');
+$('chips').innerHTML=BG.map((b,i)=>`<button type="button" class="chip${b===cur?' on':''}" data-k="${b.k}"><img src="${b.src}" alt="">${b.n}</button>`).join('');
 $('credits').innerHTML=BG.map(b=>`<a href="${b.l}" target="_blank" rel="noopener">${b.t}</a> — ${b.c}`).join('; ')+'. Wikimedia Commons.';
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;cur=BG.find(b=>b.k===c.dataset.k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));if(still)compose(ctx);else if(!running)idle();});
 $('cos').addEventListener('click',()=>{costume=!costume;$('cos').setAttribute('aria-pressed',costume);if(still)compose(ctx);else if(!running)idle();});
@@ -168,6 +185,27 @@ if(tp){const i=new Image();i.crossOrigin='anonymous';i.src=tp;i.onload=async()=>
  if(seg){await seg.setOptions({runningMode:'IMAGE'});const r=seg.segment(src);const m=r.confidenceMasks[0];msk.width=m.width;msk.height=m.height;mdata=mctx.createImageData(m.width,m.height);const f2=m.getAsFloat32Array(),d=mdata.data;for(let a=0,j=3;a<f2.length;a++,j+=4)d[j]=f2[a]<.3?0:f2[a]>.7?255:(f2[a]-.3)*637;mctx.putImageData(mdata,0,0);}
  compose(ctx);window._testDone=mode;};}
 else idle();
+</script>
+<script>
+{
+const QS=[
+ ["Найзуудтайгаа төсөл хийхэд чи…",["Бүгдийг нэгтгэж, хамтдаа гоё санаа гаргана","Сайн төлөвлөөд, хариуцлагаа өөрөө үүрнэ"]],
+ ["Хүнд асуудал тулгарвал…",["Зоригтой, шууд алхам хийнэ","Яарахгүй, сайн бодож байж шийднэ"]],
+ ["Чамд аль нь илүү таалагддаг вэ?",["Хүмүүсийг гайхшруулах сүр жавхлантай гарч ирэх","Ном унших, хөгжим тоглох, шинэ хэл сурах"]],
+ ["Аялах уу, гэртээ үлдэх үү?",["Өөр орны хүмүүстэй уулзаж, шинэ найз олно","Гэртээ байж, өөрийнхөө ажлыг сайн хийнэ"]],
+ ["Хэн нэгний нууцыг мэдчихвэл…",["Хэрэгтэй үед нь ухаалаг ашиглана","«Харж байна, гэвч дуугүй» — хадгална"]]];
+const R={c:{bg:"#173a8c",img:"img/bodit.jpg",pos:"20% 0",t:"Чи бол Клеопатра шиг!",d:"Чи зоригтой, хүмүүстэй амархан найзалдаг, гайхшруулах дуртай. Клеопатра ч олон хэлээр ярьж, Ромын хамгийн хүчирхэг хоёр хүнтэй холбоотон болж, алтан хөлгөөр сүр жавхлантай очдог байсан.",l:"kleopatra.html",n:"Клеопатрагийн тухай унших →"},
+ e:{bg:"#7d1428",img:"img/titem.jpg",pos:"50% 0",t:"Чи бол Элизабет шиг!",d:"Чи тайван, болгоомжтой, бие даасан. Элизабет ч яарахгүй, сайн бодож шийддэг, номонд дуртай байв. Тэр амьдралдаа нэг ч удаа Англиас гараагүй ч дэлхийн хамгийн хүчирхэг флотыг ялсан.",l:"elizabeth.html",n:"Элизабетын тухай унших →"}};
+const qz=document.getElementById('qz'),go=document.getElementById('qgo'),res=document.getElementById('qres');const ans=[];
+qz.innerHTML=QS.map((q,i)=>`<div class="qq"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div>`).join('');
+qz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.q;ans[i]=+b.dataset.o;
+ b.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));go.disabled=ans.filter(x=>x!==undefined).length<QS.length;res.style.display='none';});
+go.addEventListener('click',()=>{const c=ans.filter(x=>x===0).length;const r=R[c>=3?'c':'e'];
+ res.style.display='block';res.style.background=r.bg;
+ res.innerHTML=`<img src="${r.img}" alt="" style="object-position:${r.pos}"><h3>${r.t}</h3><p>${r.d}</p><a href="${r.l}">${r.n}</a>`;
+ res.scrollIntoView({behavior:'smooth',block:'nearest'});});
+
+}
 </script>
 </body>
 </html>
