@@ -31,6 +31,10 @@ p{margin:0 0 1em;max-width:68ch}
 .coin{width:100%;max-width:400px;aspect-ratio:1;justify-self:center}
 .coin svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
 @media(prefers-reduced-motion:no-preference){.coin svg{animation:tilt 7s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(-4deg) translateY(-6px)}}}
+.vid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center}
+.vid video{width:100%;max-height:78vh;aspect-ratio:9/16;background:#000;border-radius:16px;border:4px solid #d4a62a;display:block;margin:0 auto}
+.vid ol{margin:0;padding-left:22px}.vid li{margin:6px 0}
+@media(max-width:700px){.vid{grid-template-columns:1fr}.vid video{max-width:320px}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
 .facts div{background:var(--card);padding:14px 16px}.facts b{display:block;font-size:13px;color:var(--mut);font-weight:600}
 .nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
@@ -147,8 +151,16 @@ footer{border-top:1px solid var(--line)}
 </header>
 
 <nav class="nav" aria-label="Хэсгүүд">
- <a href="#tovch">Товч мэдээлэл</a><a href="#namtar">Намтар</a><a href="#on-tsag">Он цаг</a><a href="#gazriin-zurag">Газрын зураг</a><a href="#urlag">Египетийн урлаг</a><a href="#bodit">Бодит ба кино</a><a href="#elizabet">Элизабеттай харьцуулбал</a><a href="#barimt">Сонирхолтой баримт</a><a href="#domog">Үнэн үү, домог уу?</a><a href="#asuult">Өөрийгөө шалга</a>
+ <a href="#aylal">▶ Аялал</a><a href="#tovch">Товч мэдээлэл</a><a href="#namtar">Намтар</a><a href="#on-tsag">Он цаг</a><a href="#gazriin-zurag">Газрын зураг</a><a href="#urlag">Египетийн урлаг</a><a href="#bodit">Бодит ба кино</a><a href="#elizabet">Элизабеттай харьцуулбал</a><a href="#barimt">Сонирхолтой баримт</a><a href="#domog">Үнэн үү, домог уу?</a><a href="#asuult">Өөрийгөө шалга</a>
 </nav>
+
+<section class="band" id="aylal" style="background:var(--card)"><div class="wrap">
+ <h2>Цаг хугацааны аялал</h2>
+ <div class="vid">
+  <video controls playsinline preload="metadata" poster="video/kleopatra_poster.jpg"><source src="video/kleopatra_aylal.mp4" type="video/mp4">Таны хөтөч бичлэг тоглуулж чадахгүй байна.</video>
+  <div><h3>45 секундэд Клеопатрагийн ертөнцөөр аялаарай</h3><ol><li>Цаг хугацааны машинаар МЭӨ 69 он руу</li><li>Клеопатрагийн жинхэнэ царай — зоос, баримал</li><li>Газрын зураг: Александриа → Ром → Тарс → Акциум</li><li>Египетийн гоо сайхан</li><li>Пирамид түүний хувьд ч эртний байсан</li></ol><p class="note" style="margin-top:12px">▶ товчийг дарж үзээрэй. Бичлэг дуугүй.</p></div>
+ </div>
+</div></section>
 
 <section class="band" id="tovch"><div class="wrap">
  <h2>Товч мэдээлэл</h2>
@@ -328,5 +340,7 @@ document.getElementById('reset').addEventListener('click',render);
 render();
 }
 </script>
+<script>window.MUSEUM={"bodit.jpg": {"t": "Клеопатрагийн бодит төрх", "p": [[20.7, 20.8, "Клеопатрагийн мөнгөн зоос", "Үсээ «амтат гуа» маягаар эгнүүлэн самнаж, ард нь боосон, толгойдоо хааны тууз (диадем) зүүсэн. Том махир хамар нь хүч чадлыг илэрхийлдэг."], [11.5, 53.5, "Өөр нэгэн зоос", "Мөн л боодолтой үс, тууз. Зоос бүр дээр царай нь бага зэрэг ялгаатай. Зоос бүр өөр зорилгоор, өөр газар цутгагдсан."], [11.9, 73.5, "Латин бичээстэй зоос", "CLEOPATRA гэсэн латин бичээстэй. Марк Антонитой холбоотон байх үед Ромын маягаар цутгасан зоос."], [39.9, 79.9, "Берлиний гантиг баримал", "Германы Берлин хотын Altes Museum-д хадгалагддаг. Клеопатраг амьд байхад урласан гэж үздэг цөөн хөргийн нэг."], [71.4, 24, "Орчин үеийн сэргээлт", "Зоос, баримал дээр үндэслэн компьютерээр сэргээсэн царай. Зохиогч нь тодорхойгүй. Яг ийм царайтай байсан гэж хэн ч баталж чадахгүй."], [79.8, 80, "Нүүрний 3D загвар", "Сэргээлт хийхдээ эхлээд нүүрний ясны хэлбэрийг 3D загвараар гаргаж, дараа нь арьс, үсийг нэмдэг."]]}, "maat.jpg": {"t": "Далавчаа дэлгэсэн бурхан", "p": [[86, 12.5, "Толгой дээрх өд", "Маат бурхны бэлгэ тэмдэг бол тэмээн хяруулын өд. Энэ нь үнэн, шударга ёсыг илэрхийлдэг."], [38.6, 62.5, "Дэлгэсэн далавч", "Далавч нь хамгаалалтын бэлгэдэл. Бурхан фараоныг далавчаараа нөмөрч хамгаалж байна."], [55, 14, "Картуш", "Зууван хүрээн доторх иероглиф бол фараоны нэр. Египетэд хааны нэрийг ингэж хүрээлж бичдэг байв."], [11.6, 52.5, "Иероглиф", "Эртний Египетийн дүрс бичиг. 5000 гаруй жилийн өмнө үүсч, Клеопатрагийн үед ч хэрэглэгдсээр байв."]]}, "yazguurtan.jpg": {"t": "Египетийн язгууртан эмэгтэй", "p": [[53, 12, "Анхилуун тосны конус", "Найрын үеэр толгой дээрээ тавьдаг үнэртэй тос гэж үздэг. Зарим эрдэмтэд зөвхөн зурагт дүрсэлдэг бэлгэдэл гэж маргадаг."], [32, 54, "Хиймэл үс", "Египетийн язгууртнууд толгойгоо хусаад, хар хиймэл үс зүүдэг байв. Халуун цаг агаарт тохиромжтой, цэвэрхэн."], [52, 49, "Алтан ээмэг", "Том дугуй алтан ээмэг. Эрэгтэй, эмэгтэй хоёулаа ээмэг зүүдэг байжээ."], [71, 68, "Усех зүүлт", "Өргөн дугуй хүзүүвч зүүлт. Өнгөт чулуу, шил, алтан бөмбөлгөөр сувсалж хийдэг."], [87, 90, "Бадамлянхуа", "Өглөө бүр нээгдэж, орой хумигддаг тул шинэ амьдрал, нарны бэлгэдэл байв."]]}};</script>
+<script src="museum.js"></script>
 </body>
 </html>

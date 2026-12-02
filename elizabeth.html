@@ -61,6 +61,10 @@ h2 small{display:block;font-family:UnifrakturMaguntia,serif;font-weight:400;font
 .rose{width:64px;height:64px;float:left;margin:0 14px 6px 0}
 @media(max-width:760px){.gal,.dress{grid-template-columns:1fr}}
 @media(max-width:600px){.por{max-width:240px;order:-1}}
+.vid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center}
+.vid video{width:100%;max-height:78vh;aspect-ratio:9/16;background:#000;border-radius:16px;border:4px solid #d4a62a;display:block;margin:0 auto}
+.vid ol{margin:0;padding-left:22px}.vid li{margin:6px 0}
+@media(max-width:700px){.vid{grid-template-columns:1fr}.vid video{max-width:320px}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
 .facts div{background:var(--card);padding:14px 16px}.facts b{display:block;font-size:13px;color:var(--mut);font-weight:600}
 .nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
@@ -132,8 +136,16 @@ footer{border-top:1px solid var(--line)}
 </header>
 
 <nav class="nav" aria-label="Хэсгүүд">
- <a href="#tovch">Товч мэдээлэл</a><a href="#namtar">Намтар</a><a href="#khorog">Хөрөг зураг</a><a href="#khuvtsas">Хувцас</a><a href="#on-tsag">Он цаг</a><a href="#gazriin-zurag">Армадын зам</a><a href="#kino">Кинон дахь</a><a href="#kleopatra">Клеопатратай харьцуулбал</a><a href="#barimt">Сонирхолтой баримт</a><a href="#domog">Үнэн үү, домог уу?</a><a href="#asuult">Өөрийгөө шалга</a>
+ <a href="#aylal">▶ Аялал</a><a href="#tovch">Товч мэдээлэл</a><a href="#namtar">Намтар</a><a href="#khorog">Хөрөг зураг</a><a href="#khuvtsas">Хувцас</a><a href="#on-tsag">Он цаг</a><a href="#gazriin-zurag">Армадын зам</a><a href="#kino">Кинон дахь</a><a href="#kleopatra">Клеопатратай харьцуулбал</a><a href="#barimt">Сонирхолтой баримт</a><a href="#domog">Үнэн үү, домог уу?</a><a href="#asuult">Өөрийгөө шалга</a>
 </nav>
+
+<section class="band" id="aylal" style="background:var(--card)"><div class="wrap">
+ <h2>Цаг хугацааны аялал<small>Time Travel</small></h2>
+ <div class="vid">
+  <video controls playsinline preload="metadata" poster="video/elizabeth_poster.jpg"><source src="video/elizabeth_aylal.mp4" type="video/mp4">Таны хөтөч бичлэг тоглуулж чадахгүй байна.</video>
+  <div><h3>45 секундэд Элизабетын ертөнцөөр аялаарай</h3><ol><li>Цаг хугацааны машинаар 1533 он руу</li><li>1559 — титэм залах ёслол</li><li>Газрын зураг: Испанийн Армадын зам</li><li>Ялалтын хөрөг</li><li>Бүхнийг хардаг хатан</li></ol><p class="note" style="margin-top:12px">▶ товчийг дарж үзээрэй. Бичлэг дуугүй.</p></div>
+ </div>
+</div></section>
 
 <section class="band" id="tovch"><div class="wrap">
  <h2>Товч мэдээлэл<small>At a Glance</small></h2>
@@ -331,5 +343,7 @@ document.getElementById('reset').addEventListener('click',render);
 render();
 }
 </script>
+<script>window.MUSEUM={"armada.jpg": {"t": "Армадын хөрөг, 1588 орчим", "p": [[19.3, 16.3, "Галт хөлгүүд", "Зүүн цонхонд Английн флот Армада руу дайрч байна. Англичууд шатаж буй хөлгүүдийг испаничууд руу хөвүүлж, тэднийг тарааж чадсан."], [85.4, 14.3, "Шуурганд сүйрсэн хөлгүүд", "Баруун цонхонд Испанийн хөлгүүд шуурганд хадан хясаанд мөргөж сүйрч байна."], [11.2, 91, "Дэлхийн бөмбөрцөг", "Хатны гар Америк тив дээр байна. Англи далай тэнгисийг эзэгнэж, шинэ газар нутагт гарна гэсэн утга."], [9.9, 45.6, "Титэм", "Хатны ард байгаа титэм нь Элизабет бол хэнд ч захирагдахгүй, бие даасан хаан гэсэн бэлгэдэл."], [49.5, 52, "Сувд", "Сувд бол цэвэр ариун байдлын бэлгэдэл. «Онгон хатан» хочтой нь холбоотой."], [93.8, 89.8, "Далайн дагина", "Сандлын сийлбэр дэх лусын дагина. Домогт далайчдыг аюул руу уруу татдаг амьтан."]]}, "titem.jpg": {"t": "Титэм залах ёслолын хөрөг, 1559", "p": [[55, 7.5, "Титэм", "1559 оны 1-р сарын 15-нд Лондонгийн Вестминстерийн сүмд титэм залсан."], [15, 19, "Хааны таяг", "Скипетр буюу хааны таяг бол улсаа удирдах эрх мэдлийн бэлгэдэл."], [69, 71, "Загалмайтай бөмбөрцөг", "Хаан улсаа Бурхны нэрээр захирна гэсэн утгатай."], [35, 28, "Хар толботой цагаан үс", "Үен хэмээх амьтны өвлийн цагаан үс. Тэр үед зөвхөн хаад, язгууртнууд өмсөх эрхтэй байв."], [26.5, 42, "Задгай урт үс", "Залуу, гэрлээгүй бүсгүйн бэлгэдэл. Титэм залах өдөр хатан үсээ задгай тавьжээ."], [80, 92, "Алтан торгон даашинз", "Даашинзны хээнд сарнай, лили цэцэг нэхэгдсэн. Алтан утсаар нэхсэн маш үнэтэй даавуу."]]}, "solongo.jpg": {"t": "Солонгын хөрөг, 1600 орчим", "p": [[19.4, 61, "Солонго", "Хатан гартаа солонго барьж байна. Шуурганы дараа гардаг солонго шиг улсдаа амар амгаланг авчирдаг гэсэн утга."], [19.8, 48, "Латин бичээс", "NON SINE SOLE IRIS гэж бичжээ. Утга нь «Нар байхгүй бол солонго ч үгүй». Нар нь хатан өөрөө."], [37.5, 86, "Нүд, чих", "Нөмрөг дээр зурсан нүд, чих нь хатан бүхнийг харж, сонсдог гэсэн утгатай. Түүний тагнуулын алба маш хүчирхэг байсан."], [66.7, 68, "Могой", "Ханцуйн дээрх могой бол мэргэн ухааны бэлгэдэл."], [57.6, 17.4, "Толгойн гоёл", "Сувд, үнэт чулуугаар чимсэн гоёл. Хатан 67 настай байхдаа зурагдсан ч залуу бүсгүй мэт харагдана."]]}};</script>
+<script src="museum.js"></script>
 </body>
 </html>
