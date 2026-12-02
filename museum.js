@@ -10,13 +10,13 @@
     '#mz .top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:2px solid #d4a62a}' +
     '#mz .top b{font-size:16px}' +
     '#mz .x{font:700 22px/1 Arial;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;cursor:pointer}' +
-    '#mz .stg{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:12px;min-height:0}' +
+    '#mz .stg{flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%;padding:10px;min-height:0;overflow:hidden}' +
     '#mz .box{position:relative;display:inline-block;max-width:100%;max-height:100%}' +
-    '#mz .box img{display:block;max-width:94vw;max-height:58vh;width:auto;height:auto;border-radius:8px}' +
+    '#mz .box img{display:block;max-width:94vw;max-height:calc(100vh - 330px);max-height:calc(100dvh - 330px);width:auto;height:auto;border-radius:8px}' +
     '#mz .d{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:3px solid #fff;background:#b3192f;color:#fff;font:700 14px/26px Inter,Arial,sans-serif;text-align:center;cursor:pointer;padding:0;box-shadow:0 0 0 4px rgba(212,166,42,.55)}' +
     '#mz .d.act{background:#d4a62a;color:#14110f;transform:scale(1.2)}' +
     '@media(prefers-reduced-motion:no-preference){#mz .d:not(.act){animation:mzp 1.8s ease-in-out infinite}@keyframes mzp{50%{box-shadow:0 0 0 10px rgba(212,166,42,0)}}}' +
-    '#mz .inf{width:100%;max-width:720px;background:#1e1a17;border-top:3px solid #d4a62a;padding:14px 16px 18px;border-radius:16px 16px 0 0;min-height:150px}' +
+    '#mz .inf{flex:none;position:relative;z-index:2;width:100%;max-width:720px;background:#1e1a17;border-top:3px solid #d4a62a;padding:14px 16px 18px;border-radius:16px 16px 0 0;min-height:150px}' +
     '#mz .inf h4{margin:0 0 6px;font:700 19px/1.25 "Cormorant Garamond",Georgia,serif;color:#f0c75e}' +
     '#mz .inf p{margin:0 0 12px;font-size:15px;color:#efe8de}' +
     '#mz .nv{display:flex;gap:8px}' +
