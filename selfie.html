@@ -40,6 +40,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1.1
 .note{font-size:13px;color:#a89f94;margin-top:16px}
 .note a{color:#f0c75e}
 [hidden]{display:none!important}
+.sz{display:flex;align-items:center;gap:10px;margin:12px 4px 0;font-size:14px;font-weight:700}.sz input{flex:1;accent-color:#d4a62a;height:36px}
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:#f0c75e;text-align:center;margin:36px 0 4px}
 .panel{margin-top:8px;background:#1e1a17;border:2px solid #3a322b;border-radius:18px;padding:18px}
 .qq p{font-weight:700;margin:0 0 10px}.qq{margin-bottom:16px}
@@ -72,6 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="hint" id="err"></div>
  </div>
 </div>
+<div class="sz"><label for="szr">🔍 Хүний хэмжээ</label><input type="range" id="szr" min="45" max="100" value="72" aria-label="Хүний хэмжээ"></div>
 <div class="ctl">
  <button class="sm" id="cos" type="button" aria-pressed="false" aria-label="Титэм асаах/унтраах" title="Титэм">👑</button>
  <button class="shut" id="shot" type="button" aria-label="Зураг авах"></button>
@@ -101,7 +103,8 @@ const BG=[
  {k:'bridge',n:'🌉 Тауэр гүүр',src:'bg/bridge.jpg',t:'Лондон, Тауэр гүүр',d:'Элизабетын хот өнөөдөр',c:'Colin, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:Tower_Bridge_from_Shad_Thames.jpg',cos:'uk'},
  {k:'giza',n:'🏜 Гизагийн пирамид',src:'bg/giza.jpg',t:'Гизагийн пирамидууд',d:'Клеопатрагаас ч 2500 жилийн өмнө баригдсан',c:'Ricardo Liberato, CC BY 2.5',l:'https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids_-_Cropped_Version.jpg',cos:'eg'},
  {k:'sphinx',n:'🦁 Их Сфинкс',src:'bg/sphinx.jpg',t:'Их Сфинкс ба Хеопсын пирамид',d:'Клеопатрагийн өвөг дээдсийн Египет',c:'kallerna, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg',cos:'eg'}];
-const W=900,H=1200,OV={x:W*.5,y:H*.40,rx:W*.22,ry:H*.18};
+const W=900,H=1200,OV={x:W*.5,y:H*.40,rx:W*.22,ry:H*.18};let SC=.72;
+function setScale(v){SC=v;const ph=H*SC,oy=H-ph;OV.y=oy+ph*.40;OV.rx=W*.22*SC;OV.ry=H*.18*SC;const g=document.getElementById('guide');g.style.top=(OV.y/H*100)+'%';g.style.width=(OV.rx*2/W*100)+'%';g.style.height=(OV.ry*2/H*100)+'%';}
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
 const src=document.createElement('canvas');src.width=480;src.height=640;const sctx=src.getContext('2d',{willReadFrequently:true});
@@ -109,9 +112,12 @@ const msk=document.createElement('canvas');const mctx=msk.getContext('2d');
 const per=document.createElement('canvas');per.width=W;per.height=H;const pctx=per.getContext('2d');
 let cur=BG.find(b=>b.k===new URLSearchParams(location.search).get("p"))||BG[0],bgImg=null,video=null,still=null,stream=null,facing='user',seg=null,mode='',costume=false,running=false,slow=0,frames=0;
 const imgs={};BG.forEach(b=>{const i=new Image();i.src=b.src;imgs[b.k]=i;});
-$('chips').innerHTML=BG.map((b,i)=>`<button type="button" class="chip${b===cur?' on':''}" data-k="${b.k}"><img src="${b.src}" alt="">${b.n}</button>`).join('');
-$('credits').innerHTML=BG.map(b=>`<a href="${b.l}" target="_blank" rel="noopener">${b.t}</a> — ${b.c}`).join('; ')+'. Wikimedia Commons.';
+const SHOW=new URLSearchParams(location.search).get('p')?BG.filter(b=>b.cos===cur.cos):BG;
+$('chips').innerHTML=SHOW.map((b,i)=>`<button type="button" class="chip${b===cur?' on':''}" data-k="${b.k}"><img src="${b.src}" alt="">${b.n}</button>`).join('');
+$('credits').innerHTML=SHOW.map(b=>`<a href="${b.l}" target="_blank" rel="noopener">${b.t}</a> — ${b.c}`).join('; ')+'. Wikimedia Commons.';
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;cur=BG.find(b=>b.k===c.dataset.k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));if(still)compose(ctx);else if(!running)idle();});
+$('szr').addEventListener('input',e=>{setScale(e.target.value/100);if(still)compose(ctx);else if(!running)idle();});
+setScale(.72);
 $('cos').addEventListener('click',()=>{costume=!costume;$('cos').setAttribute('aria-pressed',costume);if(still)compose(ctx);else if(!running)idle();});
 const status=t=>{$('st').hidden=!t;$('stt').textContent=t||'';};
 function cover(c,img,x,y,w,h,mirror){const iw=img.videoWidth||img.naturalWidth||img.width,ih=img.videoHeight||img.naturalHeight||img.height;if(!iw)return;const s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;c.save();if(mirror){c.translate(x+w,y);c.scale(-1,1);x=0;y=0;}c.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h);c.restore();}
@@ -151,7 +157,7 @@ function aiFrame(){const t0=performance.now();let ts=Math.max(lastTs+1,Math.roun
  const dt=performance.now()-t0;frames++;if(frames>15&&dt>140)slow++;else slow=Math.max(0,slow-1);if(slow>12){mode='frame';status('🖼 Хүрээний горим (утас удаан байна)');}}
 function compose(c){
  const bg=imgs[cur.k];cover(c,bg,0,0,W,H);
- if(mode==='ai'&&msk.width){pctx.globalCompositeOperation='source-over';pctx.clearRect(0,0,W,H);pctx.drawImage(src,0,0,W,H);pctx.globalCompositeOperation='destination-in';pctx.filter='blur(3px)';pctx.drawImage(msk,0,0,W,H);pctx.filter='none';pctx.globalCompositeOperation='source-over';c.drawImage(per,0,0);}
+ if(mode==='ai'&&msk.width){pctx.globalCompositeOperation='source-over';pctx.clearRect(0,0,W,H);const pw=W*SC,ph=H*SC,px=(W-pw)/2,py=H-ph;pctx.drawImage(src,px,py,pw,ph);pctx.globalCompositeOperation='destination-in';pctx.filter='blur(3px)';pctx.drawImage(msk,px,py,pw,ph);pctx.filter='none';pctx.globalCompositeOperation='source-over';c.drawImage(per,0,0);}
  else{// хүрээний горим: камерын зургийг нуман цонхонд
   const x=W*.12,y=H*.1,w=W*.76,h=H*.74,r=w/2;c.save();c.beginPath();c.moveTo(x,y+r);c.arc(x+r,y+r,r,Math.PI,0);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();c.clip();c.drawImage(src,0,0,src.width,src.height,x-W*.0,y-H*.02,w,w*4/3);c.restore();
   c.save();c.strokeStyle='#d4a62a';c.lineWidth=14;c.beginPath();c.moveTo(x,y+r);c.arc(x+r,y+r,r,Math.PI,0);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();c.stroke();c.restore();}
