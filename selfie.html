@@ -61,7 +61,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
  </div>
 </div>
 <div class="ctl">
- <button class="sm" id="cos" type="button" aria-pressed="true" aria-label="Титэм, хүзүүвч асаах/унтраах" title="Гоёл">👑</button>
+ <button class="sm" id="cos" type="button" aria-pressed="false" aria-label="Титэм асаах/унтраах" title="Титэм">👑</button>
  <button class="shut" id="shot" type="button" aria-label="Зураг авах"></button>
  <button class="sm" id="flip" type="button" aria-label="Камер солих" title="Камер солих">⇄</button>
 </div>
@@ -90,7 +90,7 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 const src=document.createElement('canvas');src.width=480;src.height=640;const sctx=src.getContext('2d',{willReadFrequently:true});
 const msk=document.createElement('canvas');const mctx=msk.getContext('2d');
 const per=document.createElement('canvas');per.width=W;per.height=H;const pctx=per.getContext('2d');
-let cur=BG[0],bgImg=null,video=null,still=null,stream=null,facing='user',seg=null,mode='',costume=true,running=false,slow=0,frames=0;
+let cur=BG[0],bgImg=null,video=null,still=null,stream=null,facing='user',seg=null,mode='',costume=false,running=false,slow=0,frames=0;
 const imgs={};BG.forEach(b=>{const i=new Image();i.src=b.src;imgs[b.k]=i;});
 $('chips').innerHTML=BG.map((b,i)=>`<button type="button" class="chip${i?'':' on'}" data-k="${b.k}"><img src="${b.src}" alt="">${b.n}</button>`).join('');
 $('credits').innerHTML=BG.map(b=>`<a href="${b.l}" target="_blank" rel="noopener">${b.t}</a> — ${b.c}`).join('; ')+'. Wikimedia Commons.';
@@ -115,7 +115,7 @@ function nemes(c){const cx=OV.x,top=OV.y-OV.ry*1.12,w=OV.rx;c.save();c.translate
  c.fillStyle='#e2b33a';c.beginPath();c.moveTo(0,top-OV.ry*.42);c.quadraticCurveTo(w*.12,top-OV.ry*.2,0,top+OV.ry*.02);c.quadraticCurveTo(-w*.12,top-OV.ry*.2,0,top-OV.ry*.42);c.fill();c.restore();}
 function usekh(c){const cx=OV.x,y=OV.y+OV.ry*1.12,rx=OV.rx*1.7;c.save();const cols=['#e2b33a','#2f5bb3','#b3192f','#e2b33a','#18a0a0'];
  cols.forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=OV.ry*.12;c.beginPath();c.ellipse(cx,y,rx*(.62+i*.1),OV.ry*(.32+i*.1),0,.15,Math.PI-.15);c.stroke();});c.restore();}
-function drawCostume(c){if(!costume)return;if(cur.cos==='uk'){ruff(c);crown(c);}else{usekh(c);nemes(c);}}
+function drawCostume(c){if(costume)crown(c);}
 // ---- capture source -> src canvas (3:4, mirrored for selfie) ----
 function grab(){const s=video||still;if(!s)return false;cover(sctx,s,0,0,src.width,src.height,video&&facing==='user');return true;}
 // ---- AI segmenter ----
