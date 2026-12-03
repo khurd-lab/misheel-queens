@@ -102,7 +102,11 @@ const BG=[
  {k:'tower',n:'🏰 Лондонгийн цамхаг',src:'bg/tower.jpg',t:'Лондонгийн цамхаг',d:'Элизабет 1554 онд энд хоригдож байжээ',c:'Bob Collowan, CC BY-SA 3.0',l:'https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg',cos:'uk'},
  {k:'bridge',n:'🌉 Тауэр гүүр',src:'bg/bridge.jpg',t:'Лондон, Тауэр гүүр',d:'Элизабетын хот өнөөдөр',c:'Colin, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:Tower_Bridge_from_Shad_Thames.jpg',cos:'uk'},
  {k:'giza',n:'🏜 Гизагийн пирамид',src:'bg/giza.jpg',t:'Гизагийн пирамидууд',d:'Клеопатрагаас ч 2500 жилийн өмнө баригдсан',c:'Ricardo Liberato, CC BY 2.5',l:'https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids_-_Cropped_Version.jpg',cos:'eg'},
- {k:'sphinx',n:'🦁 Их Сфинкс',src:'bg/sphinx.jpg',t:'Их Сфинкс ба Хеопсын пирамид',d:'Клеопатрагийн өвөг дээдсийн Египет',c:'kallerna, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg',cos:'eg'}];
+ {k:'sphinx',n:'🦁 Их Сфинкс',src:'bg/sphinx.jpg',t:'Их Сфинкс ба Хеопсын пирамид',d:'Клеопатрагийн өвөг дээдсийн Египет',c:'kallerna, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg',cos:'eg'},
+ {k:'turtle',n:'🐢 Хархорумын яст мэлхий',src:'bg/turtle.jpg',t:'Хархорум, чулуун яст мэлхий',d:'Сорхугтанийн үеийн нийслэлийн дурсгал',c:'Brücke-Osteuropa, нийтийн өмч',l:'https://commons.wikimedia.org/wiki/File:Erdene_Zuu_4.jpg',cos:'so'},
+ {k:'orkhon',n:'🏞 Орхоны хөндий',src:'bg/orkhon.jpg',t:'Орхоны хөндий',d:'Их Монгол Улсын төв нутаг',c:'Jonashtand, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:202408_Orkhon_Valley_04.jpg',cos:'so'},
+ {k:'stele',n:'🗿 Мандухайн хөшөө',src:'bg/stele.jpg',t:'Мандухай хатны хөшөө',d:'Хөгнө хан уул',c:'Panoramix, CC BY-SA 4.0',l:'https://commons.wikimedia.org/wiki/File:St%C3%A8le_pour_Mandukha%C3%AF_Khatun.png',cos:'ma'},
+ {k:'storm',n:'🐎 Элсэн тал',src:'bg/storm.jpg',t:'Хөгнө хан, Элсэн тасархай',d:'Мандухайн аян дайны тал нутаг',c:"L'irrésistible silhouette bleue, CC BY-SA 2.0",l:'https://commons.wikimedia.org/wiki/File:Desert_-_Khogno_Khan_National_Park.jpg',cos:'ma'}];
 const W=900,H=1200,OV={x:W*.5,y:H*.40,rx:W*.22,ry:H*.18};let SC=.72;
 function setScale(v){SC=v;const ph=H*SC,oy=H-ph;OV.y=oy+ph*.40;OV.rx=W*.22*SC;OV.ry=H*.18*SC;const g=document.getElementById('guide');g.style.top=(OV.y/H*100)+'%';g.style.width=(OV.rx*2/W*100)+'%';g.style.height=(OV.ry*2/H*100)+'%';}
 const $=id=>document.getElementById(id);
@@ -112,7 +116,9 @@ const msk=document.createElement('canvas');const mctx=msk.getContext('2d');
 const per=document.createElement('canvas');per.width=W;per.height=H;const pctx=per.getContext('2d');
 let cur=BG.find(b=>b.k===new URLSearchParams(location.search).get("p"))||BG[0],bgImg=null,video=null,still=null,stream=null,facing='user',seg=null,mode='',costume=false,running=false,slow=0,frames=0;
 const imgs={};BG.forEach(b=>{const i=new Image();i.src=b.src;imgs[b.k]=i;});
-const SHOW=new URLSearchParams(location.search).get('p')?BG.filter(b=>b.cos===cur.cos):BG;
+const MN=cur.cos==='so'||cur.cos==='ma';window.MNG=MN;
+const SHOW=new URLSearchParams(location.search).get('p')?BG.filter(b=>b.cos===cur.cos):BG.filter(b=>b.cos==='uk'||b.cos==='eg');
+if(MN){document.querySelector('.qs').innerHTML='<a class="h" href="mongol.html" aria-label="Нүүр хуудас">🏠</a><a href="sorkhugtani.html"'+(cur.cos==='so'?' class="on"':'')+'>Сорхугтани</a><a href="mandukhai.html"'+(cur.cos==='ma'?' class="on"':'')+'>Мандухай</a>';}
 $('chips').innerHTML=SHOW.map((b,i)=>`<button type="button" class="chip${b===cur?' on':''}" data-k="${b.k}"><img src="${b.src}" alt="">${b.n}</button>`).join('');
 $('credits').innerHTML=SHOW.map(b=>`<a href="${b.l}" target="_blank" rel="noopener">${b.t}</a> — ${b.c}`).join('; ')+'. Wikimedia Commons.';
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;cur=BG.find(b=>b.k===c.dataset.k);document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));if(still)compose(ctx);else if(!running)idle();});
@@ -194,14 +200,24 @@ else{idle();if(new URLSearchParams(location.search).get('open')==='1'){$('stage'
 </script>
 <script>
 {
-const QS=[
+let QS=[
  ["Найзуудтайгаа төсөл хийхэд чи…",["Бүгдийг нэгтгэж, хамтдаа гоё санаа гаргана","Сайн төлөвлөөд, хариуцлагаа өөрөө үүрнэ"]],
  ["Хүнд асуудал тулгарвал…",["Зоригтой, шууд алхам хийнэ","Яарахгүй, сайн бодож байж шийднэ"]],
  ["Чамд аль нь илүү таалагддаг вэ?",["Хүмүүсийг гайхшруулах сүр жавхлантай гарч ирэх","Ном унших, хөгжим тоглох, шинэ хэл сурах"]],
  ["Аялах уу, гэртээ үлдэх үү?",["Өөр орны хүмүүстэй уулзаж, шинэ найз олно","Гэртээ байж, өөрийнхөө ажлыг сайн хийнэ"]],
  ["Хэн нэгний нууцыг мэдчихвэл…",["Хэрэгтэй үед нь ухаалаг ашиглана","«Харж байна, гэвч дуугүй» — хадгална"]]];
-const R={c:{bg:"#173a8c",img:"img/bodit.jpg",pos:"20% 0",t:"Чи бол Клеопатра шиг!",d:"Чи зоригтой, хүмүүстэй амархан найзалдаг, гайхшруулах дуртай. Клеопатра ч олон хэлээр ярьж, Ромын хамгийн хүчирхэг хоёр хүнтэй холбоотон болж, алтан хөлгөөр сүр жавхлантай очдог байсан.",l:"kleopatra.html",n:"Клеопатрагийн тухай унших →"},
+let R={c:{bg:"#173a8c",img:"img/bodit.jpg",pos:"20% 0",t:"Чи бол Клеопатра шиг!",d:"Чи зоригтой, хүмүүстэй амархан найзалдаг, гайхшруулах дуртай. Клеопатра ч олон хэлээр ярьж, Ромын хамгийн хүчирхэг хоёр хүнтэй холбоотон болж, алтан хөлгөөр сүр жавхлантай очдог байсан.",l:"kleopatra.html",n:"Клеопатрагийн тухай унших →"},
  e:{bg:"#7d1428",img:"img/titem.jpg",pos:"50% 0",t:"Чи бол Элизабет шиг!",d:"Чи тайван, болгоомжтой, бие даасан. Элизабет ч яарахгүй, сайн бодож шийддэг, номонд дуртай байв. Тэр амьдралдаа нэг ч удаа Англиас гараагүй ч дэлхийн хамгийн хүчирхэг флотыг ялсан.",l:"elizabeth.html",n:"Элизабетын тухай унших →"}};
+const MP=new URLSearchParams(location.search).get('p');
+if(['turtle','orkhon','stele','storm'].includes(MP)){
+QS=[
+ ["Чамд том зорилго байвал…",["Тэвчээртэй хүлээж, зөв цагийг нь олно","Шууд эхлүүлээд, түрүүлж давшина"]],
+ ["Найзууд чинь маргалдвал…",["Хоёуланг нь сонсоод эвлэрүүлнэ","Шударгаар хэлээд, шийдвэр гаргана"]],
+ ["Чамд аль нь илүү таалагддаг вэ?",["Шатар, урт хугацааны төлөвлөгөө","Спорт, адал явдал, морь унах"]],
+ ["Багийн ахлагч болбол…",["Хүн бүрийг тохирох ажилд нь тавина","Хамгийн хэцүү ажлыг өөрөө түрүүлж хийнэ"]],
+ ["Чиний хамгийн хүчтэй тал…",["Ухаан, тэвчээр","Зориг, шийдэмгий байдал"]]];
+R={c:{bg:"#6a1b2e",img:"img/sorkhugtani.jpg",pos:"50% 15%",t:"Чи бол Сорхугтани шиг!",d:"Чи тэвчээртэй, ухаалаг, хүмүүсийг сонсож чаддаг. Сорхугтани ч яаралгүй зөв цагийг хүлээж, дөрвөн хүүгээ бүгдийг нь хаан ширээнд хүргэсэн.",l:"sorkhugtani.html",n:"Сорхугтанийн тухай унших →"},
+ e:{bg:"#123c6e",img:"img/mandukhai_khoshoo.jpg",pos:"50% 40%",t:"Чи бол Мандухай шиг!",d:"Чи зоригтой, шийдэмгий, түрүүлж алхдаг. Мандухай ч өөрөө хуяг өмсөж цэргээ удирдаж, хуваагдсан Монголыг дахин нэгтгэсэн.",l:"mandukhai.html",n:"Мандухайн тухай унших →"}};}
 const qz=document.getElementById('qz'),go=document.getElementById('qgo'),res=document.getElementById('qres');const ans=[];
 qz.innerHTML=QS.map((q,i)=>`<div class="qq"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div>`).join('');
 qz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.q;ans[i]=+b.dataset.o;

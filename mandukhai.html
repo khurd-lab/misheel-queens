@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мандухай сэцэн хатан — намтар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&family=Noto+Sans+Mongolian&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08111c);--ink:light-dark(#152233,#eef3f9);--mut:light-dark(#4b5b70,#aebccd);--lap:light-dark(#123c6e,#0c2a4f);--gold:#d4a62a;--gold2:light-dark(#9a6f0c,#e8c25a);--card:light-dark(#f3f7fc,#0f1d2e);--line:light-dark(#d8e2ee,#1f3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(42px,7vw,68px)}h2{font-size:clamp(30px,4vw,44px);color:var(--gold2)}h3{font-size:25px}
+p{margin:0 0 1em;max-width:68ch}
+.hero{background:repeating-linear-gradient(45deg,rgba(212,166,42,.10) 0 2px,transparent 2px 34px),repeating-linear-gradient(-45deg,rgba(212,166,42,.10) 0 2px,transparent 2px 34px),var(--lap);color:#fff;border-bottom:6px double var(--gold)}
+.en{font-family:UnifrakturMaguntia,"Cormorant Garamond",serif;font-weight:400}
+.hero .en{display:block;font-size:clamp(22px,3vw,30px);color:var(--gold);margin:-4px 0 12px}
+.motto{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:#f6e4e8;margin:0 0 14px}
+h2 small{display:block;font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:20px;color:var(--mut);margin-top:4px}
+.band>.wrap>h2{padding-bottom:10px;border-bottom:3px double var(--gold);display:inline-block}
+.dark{background:repeating-linear-gradient(45deg,rgba(212,166,42,.10) 0 2px,transparent 2px 34px),repeating-linear-gradient(-45deg,rgba(212,166,42,.10) 0 2px,transparent 2px 34px),var(--lap);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .sub{font-size:19px;color:#f6e4e8}
+.hero .who{display:inline-block;margin-top:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:12px;font-size:14px}
+.emb{width:100%;max-width:400px;aspect-ratio:1;justify-self:center}
+.emb svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@media(prefers-reduced-motion:no-preference){.emb svg{animation:tilt 7s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(3deg) translateY(-6px)}}}
+.por{margin:0;justify-self:center;width:100%;max-width:360px}
+.por img{display:block;width:100%;height:auto;border:8px solid var(--gold);outline:2px solid #fff3c9;outline-offset:-14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.por figcaption{text-align:center;font-size:14px;color:#f6e4e8;margin-top:10px}
+.trl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:22px;padding:18px 20px;border-radius:16px;background:#14110f;color:#fff;text-decoration:none;border:2px solid var(--gold)}
+.trl:hover,.trl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.trl .pl{width:64px;height:64px;border-radius:50%;background:#e62117;display:grid;place-items:center;flex:none}
+.trl .pl:after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.trl b{display:block;font-size:19px}.trl span{font-size:14px;color:#d9d2c8}
+.trl em{display:block;font-style:normal;color:var(--gold);font-size:14px;margin-top:4px}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:2px}.flist li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.flist .v{margin:0 8px 0 0}
+.gal{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal img{display:block;width:100%;height:auto}
+.gal figcaption{padding:14px 18px;font-size:15px}.gal figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;margin-bottom:4px}
+.dress{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+.pic{position:relative}.pic img{display:block;width:100%;height:auto;border-radius:12px;border:6px solid var(--gold)}
+.mk{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#7d1428;color:#fff;border:2px solid #fff;font:700 13px/22px Inter,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.legend{margin:0;padding:0;list-style:none;counter-reset:n}
+.legend li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.legend li:before{counter-increment:n;content:counter(n);width:26px;height:26px;border-radius:50%;background:#7d1428;color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center}
+.legend i{color:var(--mut);font-size:14px}
+.rose{width:64px;height:64px;float:left;margin:0 14px 6px 0}
+@media(max-width:760px){.gal,.dress{grid-template-columns:1fr}}
+@media(max-width:600px){.por{max-width:240px;order:-1}}
+.vid{display:block;max-width:360px;margin:0 auto}
+.vid video{width:100%;max-height:78vh;aspect-ratio:9/16;background:#000;border-radius:16px;border:4px solid #d4a62a;display:block;margin:0 auto}
+.vid ol{margin:0;padding-left:22px}.vid li{margin:6px 0}
+@media(max-width:700px){.vid{grid-template-columns:1fr}.vid video{max-width:320px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--card);padding:14px 16px}.facts b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--gold);outline:none}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.bio{display:grid;gap:22px}
+.chap{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding-top:22px;border-top:1px solid var(--line)}
+.chap .yr{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:28px;color:var(--gold2);white-space:nowrap}
+blockquote{margin:0 0 1em;padding:10px 16px;border-left:4px solid var(--gold);background:var(--card);border-radius:0 10px 10px 0;max-width:64ch;font-style:italic}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:3px;background:var(--gold);border-radius:2px}
+.tl li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:44px;padding:9px 0;position:relative}
+.tl li:after{content:"";position:absolute;left:56px;top:16px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl b{text-align:right;font-family:"Cormorant Garamond",serif;font-size:21px;white-space:nowrap}
+.fig{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:8px}
+.fig svg{width:100%;height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card p{margin:0}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+.cmp thead th{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--gold2)}
+.cmp tbody th{font-weight:600;white-space:nowrap}
+.myth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.myth details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.myth summary{list-style:none;cursor:pointer;padding:16px 18px;min-height:44px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.myth summary::-webkit-details-marker{display:none}
+.myth summary:after{content:"Хариу";flex:none;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--gold);color:#22161a}
+.myth details[open] summary:after{content:"Хаах"}
+.myth summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:14px}
+.myth .ans{padding:0 18px 16px;font-size:15px}
+.v{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;margin-bottom:6px;color:#fff}
+.v.t{background:#11734b}.v.f{background:#b3261e}.v.h{background:#a66a00}
+.dark h2{color:var(--gold)}.dark h2 small{color:#f6e4e8}
+.q{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px;margin-bottom:14px}
+.q p{font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.opts button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opts button.y{background:#11734b;border-color:#5fd39c}.opts button.n{background:#3a0a12;border-color:#ff8a80}
+.fb{margin:10px 0 0;font-size:15px;min-height:1.5em;color:#f6e4e8}
+#score{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold)}
+#reset{font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--gold);color:#22161a;font-weight:700;cursor:pointer}
+.gift{text-align:center;padding:40px 16px 56px;background:radial-gradient(circle at 50% 30%,#3b2f17,#14110f 70%);color:#fff}
+.gift h2{color:#f0c75e!important;margin:0 0 6px}.gift p{margin:0 auto 14px;color:#efe8de;max-width:34ch}
+.gbox{font-size:96px;line-height:1;background:none;border:0;cursor:pointer;padding:10px 20px;border-radius:24px;display:inline-block}
+.gbox span{display:block;font:700 17px Inter,Arial,sans-serif;color:#14110f;background:linear-gradient(135deg,#f0c75e,#d4a62a);border-radius:999px;padding:8px 18px;margin-top:10px}
+.gbox:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.gbox{animation:wob 1.6s ease-in-out infinite}@keyframes wob{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg) scale(1.05)}80%{transform:rotate(8deg) scale(1.05)}90%{transform:rotate(-5deg)}}
+.gbox.pop{animation:pop .7s ease-out forwards}@keyframes pop{40%{transform:scale(1.35) rotate(-10deg)}100%{transform:scale(0);opacity:0}}}
+#cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
+.gmsg{font:700 22px "Cormorant Garamond",Georgia,serif;color:#f0c75e;min-height:30px}
+.src{font-size:14px;color:var(--mut)}.src a{color:var(--gold2)}
+.note{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){.chap{grid-template-columns:1fr;gap:4px}.hero .wrap{grid-template-columns:1fr}.emb{max-width:250px;order:-1}
+.cmp thead{display:none}.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp th,.cmp td{display:block;border:0;padding:3px 0}.cmp td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--gold2)}}
+
+.ttl{display:flex;gap:16px;align-items:flex-start}
+.mscript{font-family:"Noto Sans Mongolian",serif;writing-mode:vertical-lr;font-size:30px;line-height:1.2;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;min-height:150px;flex:none}
+.hero .por img{object-fit:cover}
+.fig{overflow:hidden}
+</style>
+<style>.qs{position:sticky;top:0;z-index:50;display:flex;gap:6px;padding:8px 10px;background:#14110f;border-bottom:3px solid #d4a62a}
+.qs a{flex:1;text-align:center;text-decoration:none;font:700 14px/1.2 Inter,"Segoe UI",Arial,sans-serif;padding:11px 6px;border-radius:10px;color:#fff;border:2px solid #555;min-height:44px;display:flex;align-items:center;justify-content:center}
+.qs a.on{background:#d4a62a;color:#14110f;border-color:#d4a62a}.qs a.h{flex:0 0 48px;font-size:18px}
+.qs a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(min-width:900px){.nav{top:62px!important}}html{scroll-padding-top:130px!important}</style>
+</head>
+<body><nav class="qs" aria-label="Хатан сонгох"><a class="h" href="mongol.html" aria-label="Нүүр хуудас">🏠</a><a  href="sorkhugtani.html">Сорхугтани</a><a class="on" aria-current="page" href="mandukhai.html">Мандухай</a></nav>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="ttl"><span class="mscript" lang="mn-Mong">ᠮᠠᠨᠳᠤᠬᠠᠢ ᠰᠡᠴᠡᠨ ᠬᠠᠲᠤᠨ</span><div>
+   <h1>Мандухай сэцэн хатан</h1>
+   <span class="en">Mandukhai the Wise</span>
+   <p class="sub">Хуваагдсан Монголыг дахин нэгтгэсэн зоригт, мэргэн хатан. Бага насны Батмөнхийг хаан ширээнд суулгаж, өөрөө цэрэг удирдсан.</p>
+   <p class="motto">«Сэцэн» гэдэг нь мэргэн, ухаалаг гэсэн утгатай</p></div></div>
+   <span class="who">Бэлтгэсэн: А. Мишээл · 8-р анги · Octolearn London School</span>
+  </div>
+  <figure class="por"><img src="img/mandukhai_khoshoo.jpg" alt="Хөгнө хан ууланд байдаг, монгол бичигтэй Мандухай хатны хөшөө чулуу"><figcaption>Хөгнө хан ууланд байдаг Мандухай хатны хөшөө</figcaption></figure>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Хэсгүүд"><a href="#aylal">▶ Аялал</a><a href="#tovch">Товч мэдээлэл</a><a href="#namtar">Намтар</a><a href="#khorog">Зургууд</a><a href="#on-tsag">Он цаг</a><a href="#gazriin-zurag">Газрын зураг</a><a href="#kharitsuulalt">Сорхугтанитай харьцуулбал</a><a href="#barimt">Сонирхолтой баримт</a><a href="#domog">Үнэн үү, домог уу?</a><a href="#asuult">Өөрийгөө шалга</a></nav>
+
+<section class="band" id="aylal" style="background:var(--card)"><div class="wrap">
+ <h2>Цаг хугацааны аялал<small>Time Travel</small></h2>
+ <div class="vid">
+  <video controls playsinline preload="metadata" poster="video/mandukhai_poster.jpg"><source src="video/mandukhai_aylal.mp4?v=1" type="video/mp4">Таны хөтөч бичлэг тоглуулж чадахгүй байна.</video>
+ </div>
+</div></section>
+
+<section class="band" id="tovch"><div class="wrap">
+ <h2>Товч мэдээлэл<small>At a Glance</small></h2>
+ <div class="facts"><div><b>Нэр</b>Мандухай сэцэн хатан («сэцэн» — мэргэн)</div><div><b>Төрсөн</b>1449 орчим</div><div><b>Нас барсан</b>1510 орчим</div><div><b>Угсаа</b>Онгуд аймгийн Чоросбай Төмөр чинсангийн цор ганц охин</div><div><b>Нөхөр</b>Мандуул хаан, дараа нь Батмөнх Даян хаан</div><div><b>Хүүхэд</b>7 хүү, хэд хэдэн охин</div><div><b>Үе</b>Хойд Юань улс, Монголын хуваагдлын үе</div><div><b>Дурсгал</b>Хөгнө хан ууланд хөшөө чулуу</div></div>
+</div></section>
+
+<section class="band" id="namtar" style="padding-top:0"><div class="wrap">
+ <h2>Намтар<small>Biography</small></h2>
+ <div class="bio"><div class="chap"><div class="yr">1449 орчим</div><div><h3>Хуваагдсан Монгол</h3><p>1368 онд Юань улс мөхөж, монголчууд нутагтаа буцсаны дараа монгол аймгууд хоорондоо байлдаж, хүчирхэг ноёд хааныг ч эсэргүүцэх болсон хүнд үе байв.</p><p>Мандухай Онгуд аймгийн чинсан (сайд) Чоросбай Төмөрийн цор ганц охин болон төржээ.</p></div></div><div class="chap"><div class="yr">Мандуул хаан</div><div><h3>Хаан ширээ эзэнгүй үлдэв</h3><p>Мандухай Монголын хаан Мандуулд хатан болж, түүнээс охидтой болжээ. 1479 орчимд Мандуул хаан хүүгүй нас барахад Чингис хааны алтан ургаас хаан ширээнд суух хүн бараг үлдсэнгүй.</p></div></div><div class="chap"><div class="yr">1480</div><div><h3>Хамгийн чухал сонголт</h3><p>Чингисийн дүү Хасарын угсааны хүчирхэг ноён Үнэболд Мандухайд гэрлэх санал тавьсан. Мандухай үүнээс татгалзаж, Чингис хааны алтан ургийн бага насны хүү Батмөнхийг сонгожээ.</p><p>Шастирт өгүүлснээр тэр Чингис хааны Найман цагаан ордонд очиж, алтан ургийг сэргээнэ хэмээн тангараг өргөсөн гэдэг. Батмөнхийг Даян хаан хэмээн хаан ширээнд өргөмжилжээ. Үнэболд ч эцэст нь тэдэнд үнэнч үлджээ.</p></div></div><div class="chap"><div class="yr">1480-аад он</div><div><h3>Ойрдыг ялсан хатан</h3><p>Мандухай өөрөө хуяг дуулга өмсөж, цэргээ удирдан ойрдуудыг ялжээ. Шастирт өгүүлснээр тэр тулалдаанд жирэмсэн байхдаа мориноос унаж, цэргүүд нь түүнийг аварсан гэдэг.</p><p>Ялалтын дараа ойрдуудад захирагдсаныхаа тэмдэг болгож хэд хэдэн бэлгэдлийн дүрэм ногдуулсан.</p></div></div><div class="chap"><div class="yr">1500</div><div><h3>Монголыг дахин нэгтгэв</h3><p>Даян хаан насанд хүрэхэд Мандухай түүнтэй гэрлэж, хамтдаа хуваагдсан монгол аймгуудыг дахин нэгтгэв. Тэд 1500 онд Ордос дахь Найман цагаан ордонд нүүж, 1501 онд Хэрлэн голд иржээ.</p><p>Тэд долоон хүүтэй болсон бөгөөд ихэр хүүхэд төрүүлсэн гэдэг.</p></div></div><div class="chap"><div class="yr">1510 орчим</div><div><h3>Өв</h3><p>Мандухай 1510 орчим нас барав. Даян хаан хөвгүүддээ монгол түмнүүдийг хуваан өгсөн бөгөөд хожмын Монголын олон ноёд түүний угсаанаас гаралтай.</p><p>Түүний нэр монголчуудын дунд мэргэн, зоригт хатны бэлгэдэл болон үлджээ. Хөгнө хан ууланд түүнд зориулсан хөшөө чулуу бий.</p><blockquote>Хуваагдсан монголчуудыг дахин нэгтгэж, Чингисийн угсааг аварсан хатан.</blockquote></div></div></div>
+</div></section>
+
+<section class="band" id="khorog" style="background:var(--card)"><div class="wrap">
+ <h2>Мандухайн нутаг<small>Pictures</small></h2>
+ <p>Мандухай хатны амьд ахуй үеийн хөрөг үлдээгүй. Иймээс түүний дурсгалын хөшөө, түүний амьдарсан Монголын тал нутгийг харуулав.</p>
+ <div class="gal"><figure><img src="img/mandukhai_khoshoo.jpg" alt="Монгол бичигтэй хөшөө чулуу, ёроолд нь овоо, ард нь уулс" loading="lazy"><figcaption><b>Мандухай хатны хөшөө</b>Хөгнө хан уулын байгалийн цогцолборт газарт байдаг дурсгалын хөшөө.</figcaption></figure><figure><img src="img/khugnu_khan.jpg" alt="Уулс хооронд ногоон хөндий" loading="lazy"><figcaption><b>Хөгнө хан уулын хөндий</b>Мандухай хатны хөшөө байдаг Хөгнө хан уулын орчим.</figcaption></figure><figure><img src="img/mongol_aduu.jpg" alt="Тал нутагт морь унасан хүмүүс" loading="lazy"><figcaption><b>Монгол адуу</b>Мандухайн цэргүүд ийм хурдан, тэсвэртэй моринд түшиглэдэг байв. Зураг: орчин үеийн наадмын уяачид.</figcaption></figure></div>
+ <p class="note" style="margin-top:12px">Хөшөөний зураг дээрх «🔍 Дарж судлах» товчийг дарж нарийн хэсгүүдийг нь судлаарай.</p>
+</div></section>
+
+<section class="band" id="on-tsag"><div class="wrap">
+ <h2>Он цагийн хэлхээс<small>Timeline</small></h2>
+ <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="gazriin-zurag" style="background:var(--card)"><div class="wrap">
+ <h2>Мандухайн Монгол<small>Map</small></h2>
+ <p>Мандухай, Даян хааны аян дайн, нүүдэлтэй холбоотой газрууд (схемчилсэн зураг, масштабгүй)</p>
+ <div class="fig">
+  <svg viewBox="0 0 640 400" role="img" aria-label="Мандухайн Монгол">
+   <rect width="640" height="400" rx="12" fill="#c9a24a" fill-opacity=".22"/>
+   <path d="M60 110 C140 60 300 50 450 70 C540 80 610 110 600 170 C590 230 520 250 470 290 C420 330 330 340 250 320 C170 300 90 260 60 200 C45 170 45 135 60 110Z" fill="#c9a24a" fill-opacity=".35" stroke="#9a7a2c"/><path d="M560 95 C520 120 490 130 455 150" fill="none" stroke="#2f6fb5" stroke-width="4"/><text x="300" y="245" text-anchor="middle" font-size="16" fill="currentColor" opacity=".6" font-style="italic">Говь</text>
+   <g fill="none" stroke="#b3192f" stroke-width="3" stroke-dasharray="8 7"><path d="M330 150 C260 140 200 135 140 130"/><path d="M330 150 C360 210 400 260 430 300"/><path d="M430 300 C470 240 480 190 470 150"/></g>
+   <circle cx="330" cy="150" r="8" fill="#123c6e" stroke="#fff" stroke-width="3"/><circle cx="140" cy="130" r="8" fill="#b3192f" stroke="#fff" stroke-width="3"/><circle cx="430" cy="300" r="8" fill="#2f5bb3" stroke="#fff" stroke-width="3"/><circle cx="470" cy="150" r="8" fill="#2f5bb3" stroke="#fff" stroke-width="3"/>
+   <g font-size="15" font-weight="700" fill="currentColor"><text x="330" y="135" text-anchor="middle">Хөгнө хан</text><text x="140" y="115" text-anchor="middle">Ойрдын нутаг</text><text x="430" y="328" text-anchor="middle">Найман цагаан орд (Ордос)</text><text x="485" y="145" text-anchor="start">Хэрлэн гол</text></g>
+   <g font-size="13" fill="currentColor" opacity=".85"><text x="330" y="175" text-anchor="middle">Мандухайн хөшөө</text><text x="140" y="152" text-anchor="middle">Ойрдыг ялав</text><text x="430" y="346" text-anchor="middle">1500 он</text><text x="485" y="165" text-anchor="start">1501 он</text></g>
+  </svg>
+ </div>
+</div></section>
+
+<section class="band" id="kharitsuulalt"><div class="wrap">
+ <h2>Хоёр Монгол хатан<small>Two Queens</small></h2>
+ <p>Сорхугтани, Мандухай хоёр 200 гаруй жилийн зайтай амьдарсан ч хоёулаа Чингис хааны угсааг аварч, Монголын түүхийг өөрчилсөн.</p>
+ <table class="cmp">
+  <thead><tr><th></th><th>Сорхугтани бэхи</th><th>Мандухай сэцэн хатан</th></tr></thead>
+  <tbody><tr><th>Амьдарсан</th><td data-l="Сорхугтани бэхи">1190 орчим – 1252</td><td data-l="Мандухай сэцэн хатан">1449 орчим – 1510 орчим</td></tr><tr><th>Үе</th><td data-l="Сорхугтани бэхи">Их Монгол Улсын оргил үе</td><td data-l="Мандухай сэцэн хатан">Хойд Юань, Монголын хуваагдлын үе</td></tr><tr><th>Угсаа</th><td data-l="Сорхугтани бэхи">Хэрэйд аймгийн гүнж</td><td data-l="Мандухай сэцэн хатан">Онгуд аймгийн чинсангийн охин</td></tr><tr><th>Хүүхэд</th><td data-l="Сорхугтани бэхи">4 хүү — бүгд хаан, хаант улсын эзэн болсон</td><td data-l="Мандухай сэцэн хатан">7 хүү, ихэр хүүхдүүд</td></tr><tr><th>Гол гавьяа</th><td data-l="Сорхугтани бэхи">Хүүгээ их хаан болгож, Тулуйн угсааг хаан ширээнд гаргасан</td><td data-l="Мандухай сэцэн хатан">Чингисийн угсааг аварч, монголчуудыг дахин нэгтгэсэн</td></tr><tr><th>Онцлог чанар</th><td data-l="Сорхугтани бэхи">Тэвчээр, дипломат ухаан, бүх шашныг хүндэлсэн</td><td data-l="Мандухай сэцэн хатан">Зориг, шийдэмгий байдал, цэрэг удирдсан</td></tr></tbody>
+ </table>
+ <p class="note" style="margin-top:14px">Мөн үзээрэй: <a href="sorkhugtani.html" style="color:var(--gold2)">Сорхугтани бэхи — намтар</a></p>
+</div></section>
+
+<section class="band" id="barimt" style="background:var(--card)"><div class="wrap">
+ <h2>Сонирхолтой баримт<small>Curious Facts</small></h2>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="domog"><div class="wrap">
+ <h2>Үнэн үү, домог уу?<small>Fact or Myth?</small></h2>
+ <p>Таамаглаад, дараа нь «Хариу» дээр дарж шалгаарай.</p>
+ <div class="myth" id="myth"></div>
+</div></section>
+
+<section class="band dark" id="asuult"><div class="wrap">
+ <h2>Өөрийгөө шалгаарай<small>Test Yourself</small></h2>
+ <div id="quiz"></div>
+ <p><span id="score">0 / 6</span> &nbsp; <button id="reset" type="button">Дахин эхлэх</button></p>
+</div></section>
+
+<section class="gift" id="beleg">
+ <h2>Чи бүгдийг уншиж дууслаа!</h2>
+ <p>Шагнал болгож нууц бэлэг хүлээж байна. Бэлгээ дарж нээгээрэй 👇</p>
+ <button class="gbox" id="gbox" type="button" aria-label="Бэлгийг нээх">🎁<span>Дарж нээ!</span></button>
+ <div class="gmsg" id="gmsg" aria-live="polite"></div>
+</section>
+<canvas id="cf" aria-hidden="true"></canvas>
+
+<footer class="band"><div class="wrap src">
+ <p><b>Эх сурвалж:</b> <a href="https://en.wikipedia.org/wiki/Mandukhai">Wikipedia — Mandukhai</a>; <a href="https://en.wikipedia.org/wiki/Dayan_Khan">Wikipedia — Dayan Khan</a>; <a href="https://en.wikipedia.org/wiki/Northern_Yuan">Wikipedia — Northern Yuan</a>; Weatherford, J. «The Secret History of the Mongol Queens», 2010.</p>
+ <p>Зураг: Мандухай хатны хөшөө — Panoramix, CC BY-SA 4.0; Хөгнө хан уулын хөндий — L’irrésistible silhouette bleue, CC BY-SA 2.0; Монгол адуу — Marcin Konsek, CC BY-SA 4.0. Wikimedia Commons.<br>Газрын зургийг энэ хуудсанд зориулан зурав. Он цагийн зарим баримт эх сурвалжуудад зөрүүтэй тул «орчим» гэж тэмдэглэв.<br>Бэлтгэсэн: А. Мишээл, 8-р анги · Octolearn London School · Сургуулийн санаачилга төсөл · 2026</p>
+</div></footer>
+
+<script>
+{
+const D={"ev": [["1368", "Юань улс мөхөж, монголчууд нутагтаа буцав"], ["1449", "Мандухай төрөв (орчим)"], ["1479", "Мандуул хаан нас барав (орчим)"], ["1480", "Батмөнхийг Даян хаан болгов"], ["1480-аад", "Мандухай ойрдыг ялав"], ["1500", "Ордос дахь Найман цагаан ордонд нүүв"], ["1501", "Хэрлэн голд ирэв"], ["1510", "Мандухай нас барав (орчим)"], ["1517", "Даян хаан нас барав (1543 гэх эх сурвалж ч бий)"]], "fc": [["«Даян» гэдэг нэр", "«Даян» гэдэг нь «бүх, бүгд» гэсэн утгатай. Бүх монголыг нэгтгэсэн хааны нэр болжээ."], ["Хамгийн чухал «үгүй»", "Хүчирхэг ноён Үнэболдын гэрлэх саналаас татгалзсан нь Чингисийн угсааг аварсан шийдвэр болсон."], ["Ихэр хүүхдүүд", "Мандухай Даян хаантай долоон хүүтэй болсон бөгөөд тэдний дунд ихэр хүүхэд байсан гэдэг."], ["Хуягтай хатан", "Шастирт өгүүлснээр тэр цэргийн хуяг өмсөж, өөрөө цэргээ тэргүүлэн тулалдаж байжээ."], ["Хөшөө чулуу", "Хөгнө хан ууланд Мандухай хатанд зориулсан монгол бичигтэй хөшөө чулуу бий."], ["Үр удам", "Даян хааны хөвгүүд монгол түмнүүдийг захирч, хожмын Монголын олон ноёд тэдний угсаанаас гаралтай."]], "my": [["Мандухай 7 настай хүүтэй гэрлэсэн", "h", "Хагас үнэн", "Эхлээд бага насны Батмөнхийг хаан болгож өсгөсөн. Харин гэрлэлт нь түүнийг насанд хүрсний дараа болсон."], ["Жирэмсэн үедээ тулалдаанд оролцсон", "h", "Шастирын өгүүлэмж", "Монголын шастирт ингэж өгүүлдэг ч бусад эх сурвалжаар нотлох боломжгүй."], ["Мандухай Чингис хааны угсааны хатан", "f", "Домог", "Тэр Онгуд аймгийн охин. Харин Чингисийн угсааг Батмөнхөөр дамжуулан аварсан."], ["Мин улсын тагнуулчид түүнийг хорлосон", "f", "Домог", "Ихэнх эх сурвалжид түүнийг ердийн байдлаар нас барсан гэдэг. Хорлосон тухай нь хожмын домог."], ["«Сэцэн» гэдэг нь мэргэн гэсэн утгатай", "t", "Үнэн", "«Мандухай сэцэн хатан» гэдэг нь «Мэргэн хатан Мандухай» гэсэн үг."], ["Монголыг бүхэлд нь нэгтгэсэн", "h", "Хагас үнэн", "Даян хаантай хамт ихэнх монгол аймгийг нэгтгэсэн ч Даян хааны дараа улс дахин хуваагдсан."]], "qs": [["Мандухай аль аймгийн охин бэ?", ["Хэрэйд", "Онгуд", "Ойрд"], 1, "Онгудын Чоросбай Төмөр чинсангийн охин."], ["«Сэцэн» гэдэг нь юу гэсэн утгатай вэ?", ["Зоригт", "Мэргэн", "Үзэсгэлэнт"], 1, "Мэргэн, ухаалаг гэсэн утгатай."], ["Мандухай хэнийг хаан ширээнд суулгасан бэ?", ["Батмөнхийг", "Үнэболдыг", "Мандуулыг"], 0, "Батмөнхийг Даян хаан болгосон."], ["Мандухай аль аймгийг ялсан бэ?", ["Ойрд", "Хэрэйд", "Онгуд"], 0, "Ойрдуудыг ялж, захирагдуулсан."], ["«Даян» гэдэг нь юу гэсэн утгатай вэ?", ["Бүх, бүгд", "Их, том", "Мөнх"], 0, "Бүх монголыг нэгтгэсэн хааны нэр."], ["Мандухайн хөшөө аль ууланд байдаг вэ?", ["Богд хан", "Хөгнө хан", "Отгонтэнгэр"], 1, "Хөгнө хан ууланд."]]};
+document.getElementById('tl').innerHTML=D.ev.map(e=>`<li><b>${e[0]}</b><span>${e[1]}</span></li>`).join('');
+document.getElementById('cards').innerHTML=D.fc.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+document.getElementById('myth').innerHTML=D.my.map(m=>`<details><summary>${m[0]}</summary><div class="ans"><span class="v ${m[1]}">${m[2]}</span><p>${m[3]}</p></div></details>`).join('');
+const qs=D.qs,qz=document.getElementById('quiz'),sc=document.getElementById('score');let pts=0,done=0;
+const render=()=>{pts=0;done=0;sc.textContent='0 / '+qs.length;
+qz.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="fb" id="fb${i}"></p></div>`).join('');};
+qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o,q=qs[i];
+const box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;done++;
+if(j===q[2]){b.classList.add('y');pts++;document.getElementById('fb'+i).textContent='Зөв! '+q[3];}
+else{b.classList.add('n');box.children[q[2]].classList.add('y');document.getElementById('fb'+i).textContent='Буруу. '+q[3];}
+sc.textContent=pts+' / '+qs.length+(done===qs.length?(pts===qs.length?' — Гайхалтай!':' — Сайн байна!'):'');});
+document.getElementById('reset').addEventListener('click',render);
+render();
+}
+</script>
+<script>{
+const box=document.getElementById('gbox'),cv=document.getElementById('cf'),c=cv.getContext('2d'),msg=document.getElementById('gmsg');
+const go=()=>{location.href='selfie.html?p=stele&open=1';};
+box.addEventListener('click',()=>{
+ if(box.disabled)return;box.disabled=true;box.classList.add('pop');msg.textContent='🎉 Баяр хүргэе! Одоо өөрийгөө Мандухайн нутагт «зургаа авхуулаарай»…';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(go,1200);return;}
+ const dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;c.scale(dpr,dpr);
+ const r=box.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;
+ const col=['#f0c75e','#d4a62a','#b3192f','#2f5bb3','#18a0a0','#ffffff','#5fd39c','#ff6b81'];
+ const P=[];for(let i=0;i<220;i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.4,v=7+Math.random()*12;P.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*7,h:9+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[i%col.length]});}
+ for(let i=0;i<120;i++){P.push({x:Math.random()*innerWidth,y:-20-Math.random()*300,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,w:6+Math.random()*6,h:9+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:col[i%col.length]});}
+ const t0=performance.now();
+ (function f(t){c.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(1,Math.cos(p.r*2));c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore();}
+  if(t-t0<2600)requestAnimationFrame(f);else go();})(t0);
+});
+}</script>
+<script>window.MUSEUM={"mandukhai_khoshoo.jpg": {"t": "Мандухай хатны хөшөө", "p": [[50, 44, "Монгол бичиг", "Хөшөөн дээр уйгаржин монгол бичгээр Мандухай сэцэн хатны дурсгалыг бичжээ."], [63, 35, "Шар хадаг", "Хүмүүс хүндэтгэлийн тэмдэг болгон хадаг уядаг."], [50, 85, "Овоо", "Хөшөөний ёроолд хүмүүс чулуу өрж овоо босгожээ. Монголчуудын хүндэтгэлийн уламжлал."], [18, 44, "Хөгнө хан уул", "Ард харагдах уулс бол Хөгнө хан уулын нуруу."]]}};</script>
+<script src="museum.js?v=2"></script>
+</body>
+</html>
